@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Tekshiruv</title><body><pre id="out">...</pre>
+<script type="module">
+/* Overflow, tap size, contrast and one-primary-button rule on every screen, in both languages and modes. */
+import { Phone, wait } from './kit.js'
+const lum = (c) => { const f = c.slice(0, 3).map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2] }
+const rgb = (s) => { const m = s.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1] }, over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]))
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
+const bad = new Set(); let n = 0, low = 99, views = 0
+function look(p, id, w) {
+  views++; const D = p.d, W = p.w, root = D.querySelector('.sheet') ?? D.querySelector('.app'), sc = D.querySelector('.scroll')
+  if (sc && sc.scrollWidth > sc.clientWidth) bad.add(id + ': gorizontal toshish')
+  if (root.querySelectorAll('.btn.pri').length > 1) bad.add(id + ': bir nechta asosiy tugma')
+  for (const b of root.querySelectorAll('button,input,textarea')) { n++; const r = b.getBoundingClientRect(); if (r.width < 43.9 || r.height < 43.9) bad.add(`${id}: kichik ${Math.round(r.width)}x${Math.round(r.height)} ${(b.textContent || b.ariaLabel || '').slice(0, 20)}`) }
+  for (const e of root.querySelectorAll('*')) {
+    if (e.closest('svg') || ![...e.childNodes].some((t) => t.nodeType === 3 && t.data.trim())) continue
+    const cs = W.getComputedStyle(e), t = e.textContent.trim().slice(0, 26)
+    if (e.scrollWidth > e.clientWidth + 1 && cs.display !== 'inline') bad.add(`${id}: matn toshdi ${t}`)
+    const g = D.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect()
+    if (!e.closest('.rail') && (r.right > w + 0.5 || r.left < -0.5)) bad.add(`${id}: ekrandan chiqdi ${t}`)
+    const btn = e.closest('button'); if (btn) { const q = btn.getBoundingClientRect(); if (r.right > q.right + 1 || r.left < q.left - 1) bad.add(`${id}: tugmadan chiqdi ${t}`) }
+    if (e.closest(':disabled')) continue
+    const lay = []; let x = e, glass = false
+    while (x && x !== D.documentElement) { const c = rgb(W.getComputedStyle(x).backgroundColor); if (c[3] > 0) { lay.push(c); if (c[3] === 1) break; if (x.classList.contains('glass')) { glass = true; break } } x = x.parentElement }
+    for (const base of glass ? [[0, 0, 0], [255, 255, 255]] : [lay.at(-1)?.[3] === 1 ? lay.pop() : rgb(W.getComputedStyle(D.documentElement).backgroundColor)]) { let bg = base.slice(0, 3); for (const l of [...lay].reverse()) bg = over(l, bg); const c = ratio(over(rgb(cs.color), bg), bg); n++; low = Math.min(low, c); if (c < 4.5) bad.add(`${id.split(' ')[1]} kontrast ${c.toFixed(2)}: ${t}`) }
+  }
+}
+const mk = (status, i, mode = 'pay') => ({ kind: i === 3 || i === 1 ? 'work' : 'slides', titleInfo: profile, id: 'o' + i, number: 'SL-10' + i, subject: 'Bank ishi', topic: 'Tijorat banklarida kredit risklarini boshqarish va monitoring qilish', count: 15, language: 'uz-Latn', format: 'PPTX', extra: '3 ta jadval', theme: ['tabiat_01', 'tech_01'][i % 2], status, price: { mode, amount: 10500, perUnit: 700, watermark: true }, createdAt: '2026-12-24T10:00:00Z', outline: [], done: 9, fileUrl: '/samples/tech_01.pptx', ...(status === 'generating' ? { paidAt: Date.now() + 1e9 } : {}) })
+const ST = ['awaiting_payment', 'rejected', 'failed', 'done', 'expired', 'refunded', 'queued'], profile = { name: 'Yusupova Madina Akmal qizi', university: 'Toshkent davlat iqtisodiyot universiteti', faculty: 'Moliya', direction: 'Bank ishi', course: '3', group: 'BI-31', department: 'Bank ishi va investitsiyalar', lead: 'Rahimov A.', city: 'Toshkent' }
+const db = (sub) => ({ seq: 1010, freeLeft: 0, outlines: {}, orders: ST.map((s, i) => ({ ...mk(s, i), ...(s === 'queued' ? { paidAt: Date.now() + 1e9 } : {}) })), me: { firstName: 'M', titleInfo: profile, subscription: sub ? { plan: 'student', left: 48, total: 60, endsAt: '2027-01-23T10:00:00Z' } : null } })
+const brief = { subject: 'Bank ishi', topic: 'Tijorat banklarida kredit risklarini boshqarish va monitoring', count: 30, language: 'uz-Latn', format: 'PPTX', extra: '' }
+const T = { uz: { make: 'Slayd tayyorlash', next: 'Davom etish', des: 'Dizayn tanlash', out: 'Reja tuzish', bmi: 'BMI', ask: 'Obuna so‘rash', wipe: 'Ma’lumotlarimni', work: 'Kurs ishi', tit: 'Titulga' }, ru: { make: 'Создать слайды', next: 'Продолжить', des: 'Выбрать дизайн', out: 'Составить план', bmi: 'ВКР', ask: 'Запросить', wipe: 'Удалить мои', work: 'Курсовая', tit: 'К титульному' } }
+async function walk(w, lang, mode) {
+  const p = new Phone(w), t = T[lang], id = (s) => `${w} ${mode} ${lang} ${s}`, base = { 'yopdim-seen': true, 'yopdim-lang': lang, 'yopdim-look': mode }, tab = async (i) => { p.d.querySelectorAll('.tabs button')[i].click(); await p.until(() => !p.d.querySelector('[aria-busy=true]') && !p.d.querySelector('.scroll .sk')); await wait(30) }, L = (s) => look(p, id(s), w)
+  await p.open('', false, { 'yopdim-lang': lang, 'yopdim-look': mode }); L('kirish')
+  await p.open('', false, { ...base, 'yopdim-test-3': db(false), 'yopdim-draft-2': { step: 1, brief, theme: 'tech_01', outline: Array.from({ length: 30 }, (_, i) => ({ id: 'x' + i, title: i % 4 ? 'Asosiy tushunchalar' : 'Tijorat banklarida kredit riskini baholash usullari va amaliyoti', fixed: i < 2 || i === 29 })), outlineFor: JSON.stringify([brief.subject, brief.topic, 30, brief.language, '']), left: 1 } })
+  await p.until(() => p.d.querySelector('.rec img') && p.d.querySelector('.list .row')); L('bosh'); await p.tap(t.bmi); L('bmi oynasi'); p.d.querySelector('.act .btn').click(); await wait(40); L('bmi xato'); p.d.querySelector('.scrim').click(); await wait(40)
+  await p.tap(t.make); L('forma 1'); await p.tap(t.next); L('forma 2'); await p.tap(t.des); await p.until(() => p.d.querySelector('.grid button')); L('dizayn'); p.d.querySelectorAll('.chip')[3].click(); await wait(40); L('bitta dizayn'); p.d.querySelector('.grid button').click(); await wait(40); L('dizayn oynasi'); p.d.querySelector('.scrim').click(); await wait(40); await p.tap(t.out); await p.until(() => p.d.querySelector('.otext')); L('reja'); p.d.querySelectorAll('.otext')[3].click(); await wait(40); L('reja tahriri')
+  await p.open('', true); await p.until(() => p.d.querySelector('.tabs')); await tab(1); L('buyurtmalar')
+  for (let i = 0; i < ST.length; i++) { p.d.querySelectorAll('.list .row')[i].click(); await p.until(() => p.d.querySelector('.track')); L('holat ' + ST[i]); await p.tap(lang === 'uz' ? 'Orqaga' : 'Назад'); await p.until(() => p.d.querySelectorAll('.list .row').length === ST.length) }
+  await tab(2); L('tariflar'); await p.tap(t.ask); await p.until(() => p.d.querySelector('.bubble')); L('obuna oynasi'); p.d.querySelector('.scrim').click(); await wait(40); await tab(3); L('sozlamalar'); await p.tap(t.wipe); L('o‘chirish oynasi')
+  const wb = { ...brief, count: 30, format: 'DOCX', glossary: true, appendix: true }, blank = Object.fromEntries(Object.keys(profile).map((k) => [k, '']))
+  for (const title of [blank, profile]) {
+    await p.open('', false, { ...base, 'yopdim-work-1': { step: 1, brief: wb, title, outline: [], outlineFor: '', left: 5 } }); await p.tap(t.work); L('kurs 1'); await p.tap(t.next); L('kurs 2'); await p.tap(t.tit); L('kurs titul'); await p.tap(t.out); await wait(60); if (title === blank) L('kurs titul xato'); else { await p.until(() => p.d.querySelector('.otext')); L('kurs rejasi') }
+  }
+  await p.open('', false, { ...base, 'yopdim-test-3': db(true) }); await p.until(() => p.d.querySelector('.tabs')); await tab(2); L('obuna faol')
+  for (const f of ['loading', 'error', 'empty']) { await p.open('force=' + f, false, { ...base, 'yopdim-draft-2': { step: 2, brief, theme: null, outline: [], outlineFor: '', left: 5 } }); await wait(f === 'loading' ? 60 : 480); L('bosh ' + f); for (const i of [1, 2, 3]) { p.d.querySelectorAll('.tabs button')[i].click(); await wait(f === 'loading' ? 40 : 480); L(['', 'buyurtmalar ', 'obuna ', 'sozlama '][i] + f) } }
+  p.f.remove()
+}
+try { for (const [w, l, m] of new URLSearchParams(location.search).has('b') ? [[430, 'uz', 'light'], [390, 'ru', 'light'], [430, 'ru', 'dark']] : [[360, 'uz', 'light'], [360, 'ru', 'dark'], [390, 'uz', 'dark']]) await walk(w, l, m) } catch (e) { bad.add('SINOV TO‘XTADI: ' + e.message) }
+document.getElementById('out').textContent = `Ko‘rinishlar: ${views}\nTekshiruvlar: ${n}\nEng past kontrast: ${low.toFixed(2)}\nMuammolar: ${bad.size}\n` + [...bad].join('\n')
+</script>

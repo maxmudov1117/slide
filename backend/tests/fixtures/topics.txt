@@ -1,0 +1,138 @@
+# uz-Latn | Huquq | Shartnoma tuzish tartibi va uning shartlari | Fuqarolik huquqi fanidan
+T Shartnoma nima? | Ikki yoki undan ortiq taraf kelishuvi ; Huquq va majburiyat keltirib chiqaradi ; Taraflar teng va erkin
+2 Shartnoma shakllari | Og‘zaki: Darhol bajariladigan bitimlar ; Isbotlash qiyinroq | Yozma: Taraflar imzolaydi ; Nizoda dalil bo‘ladi ; Notarial tasdiq mumkin
+G Muhim shartlar | Shart , Mazmuni , Misol ; Predmet , Nima topshiriladi , Kvartira ; Narx , Qancha to‘lanadi , Kelishilgan summa ; Muddat , Qachon bajariladi , Yil oxirigacha
+L Tuzish bosqichlari | Oferta: Taraf taklif yuboradi ; Muhokama: Shartlar kelishiladi ; Aksept: Taklif qabul qilinadi ; Imzo: Shartnoma kuchga kiradi
+V Bekor qilish usullari | Kelishuv bilan | Sud orqali | Asos: Ikki taraf roziligi / Muhim shart buzilishi ; Tezligi: Odatda tez / Ko‘proq vaqt oladi
+Z Shartnoma taraflar kelishganda tuzilgan hisoblanadi ; Yozma shakl nizoda asosiy dalil ; Muhim shartlar oldindan aniqlanishi kerak
+# uz-Latn | Tarix | Amir Temur davri me’morchiligi | Samarqand va Shahrisabz obidalari misolida
+T Davrning xususiyatlari | Poytaxt Samarqand qayta qurildi ; Turli yurtlardan ustalar jalb etildi ; Ulkan hajm davlat qudratini ko‘rsatdi
+2 Me’morchilik unsurlari | Peshtoq: Baland kirish qismi ; Koshin va bitiklar | Gumbaz: Ikki qavatli qurilish ; Qovurg‘ali sirt ; Moviy koshin
+S 2 | Mashhur obidalar | Saqlanib qolgan binolar nimani hikoya qiladi
+G Obidalar | Nomi , Shahri , Vazifasi ; Bibixonim , Samarqand , Jome masjidi ; Go‘ri Amir , Samarqand , Maqbara ; Oqsaroy , Shahrisabz , Saroy
+T Bezak san’ati | Girih handasiy naqshlardan tuziladi ; Islimiy naqsh o‘simlik shakllarini takrorlaydi ; Kufiy yozuv devorlarni bezaydi
+Z Temuriylar me’morchiligi ulkan hajm va moviy koshin bilan ajralib turadi ; Obidalar turli maktablar tajribasini birlashtirgan
+# uz-Latn | Dasturlash | Ma’lumotlar tuzilmalari: stek, navbat va daraxt | Algoritmlar fanidan
+T Nega kerak? | Ma’lumotni tartibli saqlaydi ; Qidirish va qo‘shishni tezlashtiradi ; Masalaga mos tuzilma kodni soddalashtiradi
+2 Stek va navbat | Stek (LIFO): Oxirgi kirgan birinchi chiqadi ; push va pop amallari | Navbat (FIFO): Birinchi kirgan birinchi chiqadi ; enqueue va dequeue
+G Amallar murakkabligi | Tuzilma , Qo‘shish , Qidirish ; Stek , O(1) , O(n) ; Navbat , O(1) , O(n) ; Muvozanatli daraxt , O(log n) , O(log n)
+C Ikkilik qidiruvda qadamlar soni | bar | Eng yomon holat, qadam | 8 ta=4 ; 16 ta=5 ; 32 ta=6 ; 64 ta=7 ; 128 ta=8 | Hisoblangan: ⌊log₂n⌋ + 1
+V Massiv va bog‘langan ro‘yxat | Massiv | Ro‘yxat | Xotira: Ketma-ket joylashadi / Tarqoq joylashadi ; Indeks: Darhol topiladi / Boshidan yuriladi
+Z Stek amalni ortga qaytarishda qulay ; Navbat vazifalarni tartib bilan bajaradi ; Daraxt tez qidirish uchun tanlanadi
+# uz-Latn | Marketing | Brend ovozi | Kichik biznes mijoz bilan qanday gaplashadi
+T Brend ovozi nima? | Mijozga gapirish uslubi ; Barcha kanallarda bir xil saqlanadi ; Ishonch va tanilishni oshiradi
+2 Ikki xil ohang | Rasmiy: To‘liq gaplar ; Aniq atamalar ; Bank, sug‘urta | Do‘stona: Qisqa gaplar ; Jonli murojaat ; Kafe, kiyim
+L Ovozni ishlab chiqish | 1-qadam: Mijozni tinglash ; 2-qadam: Uchta sifat tanlash ; 3-qadam: Qoida yozish ; 4-qadam: Jamoani o‘rgatish
+C Kanallar bo‘yicha murojaatlar | pie | | Instagram=45 ; Telegram=35 ; Telefon=20 | Namuna ma’lumot [manba kerak]
+T Ko‘p uchraydigan xatolar | Har kanalda boshqa ohangda yozish ; Raqobatchidan ko‘chirish ; Mijoz tilini bilmaslik
+Z Ohangni tanlang ; Qoidani yozib qo‘ying ; Hamma joyda bir xil saqlang
+# uz-Latn | Menejment | Vaqtni boshqarish usullari | Talabalar uchun amaliy yondashuv
+T Muammo nimada? | Vazifalar ko‘p, ustuvorlik noaniq ; Diqqat tez-tez bo‘linadi ; Muddat yaqinlashganda shoshilish boshlanadi
+2 Muhim va shoshilinch | Muhim: Natijaga olib boradi ; Oldindan rejalashtiriladi | Shoshilinch: Darhol javob so‘raydi ; Har doim ham muhim emas
+G Eyzenxauer jadvali | Turi , Nima qilinadi ; Muhim va shoshilinch , Hozir bajariladi ; Muhim, shoshilinch emas , Rejaga yoziladi ; Muhim emas , Topshiriladi yoki o‘chiriladi
+L Bir ish kuni | 08:00: Eng qiyin vazifa ; 11:00: Darslar ; 15:00: Kichik ishlar ; 20:00: Ertangi reja
+T Pomodoro usuli | 25 daqiqa diqqat bilan ishlash ; 5 daqiqa dam olish ; To‘rtta davradan keyin uzoqroq tanaffus
+Z Avval muhimini tugating ; Kunni kechqurun rejalashtiring ; Diqqatni bo‘luvchi narsani olib qo‘ying
+# uz-Latn | Psixologiya | Stress va uni yengish yo‘llari | Imtihon davridagi holat misolida
+T Stress nima? | Tananing talabga javobi ; Qisqa muddatda kuch beradi ; Uzoq davom etsa charchatadi
+2 Ikki xil stress | Foydali: Diqqatni jamlaydi ; Qisqa davom etadi | Zararli: Uyquni buzadi ; Xotirani susaytiradi ; Uzoq davom etadi
+T Belgilari | Tez charchash va asabiylik ; Uyqusizlik ; Diqqatni jamlay olmaslik ; Bosh og‘rig‘i
+S 2 | Yengish yo‘llari | Har kuni qilsa bo‘ladigan oddiy amallar
+G Nima yordam beradi | Usul , Qachon , Qancha ; Nafas mashqi , Hayajon paytida , Bir necha daqiqa ; Yurish , Har kuni , Yarim soatcha ; Uyqu tartibi , Doimiy , Bir xil vaqtda
+Z Stressning o‘zi kasallik emas ; Uyqu va harakat eng oddiy yordam ; Uzoq davom etsa, mutaxassisga murojaat qiling
+# uz-Latn | Tibbiyot | Qon aylanish tizimi | Yurak va tomirlar qanday ishlaydi
+T Tizim tarkibi | Yurak qonni haydaydi ; Arteriyalar qonni yurakdan olib ketadi ; Venalar qonni yurakka qaytaradi ; Kapillyarlarda modda almashinadi
+2 Qon aylanish doiralari | Katta doira: Chap qorinchadan boshlanadi ; O‘ng bo‘lmachada tugaydi | Kichik doira: O‘ng qorinchadan boshlanadi ; O‘pkadan o‘tadi ; Chap bo‘lmachada tugaydi
+V Arteriya va vena | Arteriya | Vena | Devori: Qalin va elastik / Yupqaroq ; Bosim: Yuqori / Past ; Klapan: Odatda yo‘q / Bor
+G Qon tarkibi | Qismi , Vazifasi ; Eritrotsitlar , Kislorod tashiydi ; Leykotsitlar , Himoya qiladi ; Trombotsitlar , Qon ivishida qatnashadi ; Plazma , Moddalarni tashiydi
+T Yurakni asrash | Muntazam harakat qilish ; Chekmaslik ; Tuzni me’yorida iste’mol qilish
+Z Qon ikki doira bo‘ylab harakatlanadi ; Har bir tomir tuzilishi vazifasiga mos ; Sog‘lom odatlar yurakni asraydi
+# uz-Latn | Ekologiya | Orol dengizi muammosi | Sabablari, oqibatlari va choralar
+T Nima sodir bo‘ldi? | Daryo suvi sug‘orishga yo‘naltirildi ; Dengiz sathi keskin pasaydi ; Qurigan tubida tuzli cho‘l paydo bo‘ldi
+2 Oqibatlari | Tabiatga: Baliq turlari kamaydi ; Tuz va chang bo‘ronlari | Odamlarga: Baliqchilik to‘xtadi ; Salomatlik yomonlashdi ; Aholi ko‘chdi
+L Voqealar ketma-ketligi | 1960-yillar: Sath pasaya boshladi ; 1980-yillar: Dengiz ikkiga bo‘lindi ; 2005: Ko‘korol to‘g‘oni qurildi
+C Suv qayerga ketadi? | bar | Shartli ulush | Sug‘orish=8 ; Sanoat=1 ; Maishiy=1 | Namuna ma’lumot [manba kerak]
+T Ko‘rilayotgan choralar | Qurigan tubga saksovul ekish ; Tomchilatib sug‘orishga o‘tish ; Kichik suv havzalarini saqlash
+Z Muammoning asosiy sababi suvdan foydalanish ; Dengizni to‘liq tiklash qiyin ; Suvni tejash hammaning vazifasi
+# uz-Latn | Matematika | Hosila va uning geometrik ma’nosi | Oliy matematika fanidan
+T Hosila nima? | Funksiyaning o‘zgarish tezligi ; Orttirmalar nisbatining limiti ; Nuqtadagi urinma burchak koeffitsiyenti
+G Asosiy hosilalar | Funksiya , Hosilasi ; xⁿ , n · xⁿ⁻¹ ; sin x , cos x ; eˣ , eˣ ; ln x , 1 / x
+C y = x² funksiya qiymatlari | line | y | x=0=0 ; x=1=1 ; x=2=4 ; x=3=9 ; x=4=16 | Hisoblangan
+2 Qayerda ishlatiladi | Fizika: Tezlik va tezlanish ; Quvvatni topish | Iqtisod: Chegaraviy xarajat ; Foydani oshirish
+T Ekstremumni topish | Hosilani nolga tenglash ; Kritik nuqtalarni aniqlash ; Ishora almashishini tekshirish
+Z Hosila o‘zgarish tezligini bildiradi ; Geometrik ma’nosi urinma og‘maligi ; Ekstremum hosila yordamida topiladi
+# uz-Latn | Fizika | Nyuton qonunlari | Kundalik hayotdagi misollar bilan
+T Birinchi qonun | Kuch ta’sir qilmasa, jism holatini saqlaydi ; Avtobus tormoz berganda oldinga siljiymiz ; Bu xususiyat inersiya deyiladi
+S 2 | Kuch va tezlanish | Ikkinchi qonun: F = m · a
+C Bir xil kuchda tezlanish | bar | a, m/s² (F = 12 N) | 1 kg=12 ; 2 kg=6 ; 3 kg=4 ; 4 kg=3 ; 6 kg=2 | Hisoblangan: a = F / m
+V Massa va og‘irlik | Massa | Og‘irlik | Birligi: Kilogramm / Nyuton ; Oyda: O‘zgarmaydi / Kamayadi
+T Uchinchi qonun | Ta’sir aks ta’sirga teng ; Raketa gazni orqaga otib uchadi ; Suzuvchi suvni orqaga itaradi
+Z Jism o‘z holatini saqlashga intiladi ; Tezlanish kuchga to‘g‘ri, massaga teskari proporsional ; Kuchlar doim juft bo‘ladi
+# uz-Latn | Kimyo | Suvning xossalari va ahamiyati | Umumiy kimyo fanidan
+T Molekula tuzilishi | Ikki vodorod va bir kislorod atomi ; Molekula qutbli ; Vodorod bog‘lar hosil qiladi
+2 Xossalari | Fizik: 0 °C da muzlaydi ; Muzi suvdan yengil ; Issiqlikni uzoq saqlaydi | Kimyoviy: Yaxshi erituvchi ; Oksidlar bilan reaksiyaga kirishadi
+G Agregat holatlari | Holati , Harorat , Misol ; Qattiq , 0 °C dan past , Muz, qor ; Suyuq , 0–100 °C , Daryo suvi ; Gaz , 100 °C dan yuqori , Bug‘
+T Hayotdagi o‘rni | Hujayraning asosiy qismi ; Modda almashinuvini ta’minlaydi ; Tana haroratini boshqaradi
+L Suvning aylanishi | Bug‘lanish: Quyosh suvni isitadi ; Kondensatsiya: Bulut hosil bo‘ladi ; Yog‘in: Suv yerga qaytadi
+Z Suv xossalari molekulasining qutbliligidan kelib chiqadi ; U tirik organizm uchun zarur ; Toza suv zaxirasi cheklangan
+# uz-Latn | Pedagogika | Interfaol ta’lim metodlari | Boshlang‘ich sinf misolida
+T Interfaol dars nima? | O‘quvchi faol qatnashadi ; O‘qituvchi yo‘naltiradi ; Bilim hamkorlikda hosil bo‘ladi
+V An’anaviy va interfaol dars | An’anaviy | Interfaol | O‘quvchi: Tinglaydi / Muhokama qiladi ; O‘qituvchi: Tushuntiradi / Yo‘naltiradi ; Baholash: Dars oxirida / Dars davomida
+G Mashhur metodlar | Metod , Mohiyati ; Klaster , G‘oyalarni guruhlash ; Aqliy hujum , Tez va erkin fikr ; Rolli o‘yin , Vaziyatni jonlantirish
+L Dars tuzilishi | Kirish: Qiziqtiruvchi savol ; Asosiy qism: Guruhda ishlash ; Yakun: Xulosa va fikr
+T Qiyinchiliklar | Vaqt yetmasligi ; Sinfda shovqin ; Sust o‘quvchilarni jalb qilish
+Z Interfaol dars o‘quvchini markazga qo‘yadi ; Metod dars maqsadiga qarab tanlanadi ; Vaqtni oldindan taqsimlash zarur
+# uz-Latn | Bank ishi | Tijorat banklarida kredit risklarini boshqarish | Kichik biznes kreditlari misolida
+T Kredit riski nima? | Qarz qaytmasligi ehtimoli ; Bank daromadiga bevosita ta’sir qiladi ; Uni yo‘qotib bo‘lmaydi, boshqariladi
+2 Risk manbalari | Ichki: Baholashdagi xato ; Nazorat sustligi | Tashqi: Bozor o‘zgarishi ; Mijoz daromadi kamayishi ; Valyuta kursi
+L Kredit jarayoni | Ariza: Hujjatlar yig‘iladi ; Tahlil: Mijoz baholanadi ; Qaror: Komissiya ko‘radi ; Monitoring: To‘lovlar kuzatiladi
+G Kamaytirish usullari | Usul , Vazifasi ; Garov , Yo‘qotishni qoplaydi ; Sug‘urta , Riskni bo‘lishadi ; Limit , Bitta mijozga cheklov
+T Mijozni baholash | Kredit tarixi ; Pul oqimi barqarorligi ; Garov qiymati ; Biznes rejasi
+Z Risk har bir bosqichda baholanadi ; Garov tahlil o‘rnini bosmaydi ; Doimiy monitoring yo‘qotishni kamaytiradi
+# uz-Cyrl | Иқтисодиёт | Рақамли иқтисодиётнинг ривожланиши | Ўзбекистон тажрибаси мисолида
+T Рақамли иқтисодиёт нима? | Рақамли технологияларга асосланган фаолият ; Маълумот асосий ресурсга айланади ; Хизматлар масофадан кўрсатилади
+2 Афзаллик ва хатарлар | Афзаллиги: Вақт тежалади ; Харажат камаяди ; Шаффофлик ошади | Хатари: Киберҳужумлар ; Рақамли тенгсизлик
+G Асосий йўналишлар | Йўналиш , Мисол ; Электрон тижорат , Онлайн дўконлар ; Электрон ҳукумат , Давлат хизматлари ; Молия , Мобил тўловлар
+T Нима керак? | Тезкор интернет ; Малакали мутахассислар ; Ҳуқуқий асос ; Аҳоли саводхонлиги
+Z Рақамлаштириш хизматларни тезлаштиради ; Хавфсизлик биринчи ўринда туради ; Кадрлар тайёрлаш ҳал қилувчи омил
+# uz-Cyrl | География | Ўрта Осиё дарёлари | Амударё ва Сирдарё
+T Умумий тавсиф | Тоғ музликларидан тўйинади ; Ёзда сув кўпаяди ; Суғоришда кенг ишлатилади
+V Икки йирик дарё | Амударё | Сирдарё | Бошланиши: Помир тоғлари / Тяншан тоғлари ; Сувлилиги: Кўпроқ / Камроқ
+S 2 | Хўжалик аҳамияти | Суғориш, энергетика ва сув таъминоти
+2 Фойдаланиш | Қишлоқ хўжалиги: Пахта ва ғалла ; Боғдорчилик | Энергетика: Гидростанциялар ; Сув омборлари
+T Муаммолар | Сув исрофгарчилиги ; Шўрланиш ; Сифатнинг ёмонлашуви
+Z Дарёлар минтақа ҳаётининг асоси ; Сувни тежаш умумий вазифа ; Ҳамкорликда бошқариш зарур
+# uz-Cyrl | Фалсафа | Абу Наср Форобийнинг фозил шаҳар ғояси | Шарқ фалсафаси фанидан
+T Форобий ким? | Ўрта аср қомусий олими ; Аристотель асарларини шарҳлаган ; Мантиқ ва мусиқа ҳақида ёзган
+2 Икки хил шаҳар | Фозил шаҳар: Одамлар ҳамкорлик қилади ; Илм қадрланади | Жоҳил шаҳар: Бойлик мақсадга айланади ; Адолат йўқолади
+G Раҳбар фазилатлари | Фазилат , Маъноси ; Ақл , Тўғри қарор қабул қилиш ; Адолат , Ҳаммага тенг муносабат ; Нотиқлик , Фикрни равшан етказиш
+T Ғоянинг бугунги аҳамияти | Таълим жамият асоси ; Раҳбар масъулияти ; Ўзаро ёрдам маданияти
+Z Бахтга ҳамкорлик орқали эришилади ; Илм ва адолат жамиятни мустаҳкамлайди
+# ru | Медицина | Иммунитет человека | Как организм защищается от болезней
+T Что такое иммунитет? | Способность распознавать чужеродное ; Защита от бактерий и вирусов ; Память о прошлых инфекциях
+2 Виды иммунитета | Врождённый: Есть с рождения ; Действует сразу | Приобретённый: Формируется в течение жизни ; Запоминает возбудителя
+L Ответ организма | Встреча: Вирус попадает в клетку ; Сигнал: Клетки сообщают об угрозе ; Атака: Работают лимфоциты ; Память: Остаются клетки памяти
+G Органы иммунной системы | Орган , Роль ; Костный мозг , Образование клеток ; Тимус , Созревание лимфоцитов ; Лимфоузлы , Фильтрация лимфы
+T Как поддержать | Полноценный сон ; Разнообразное питание ; Вакцинация по календарю
+Z Иммунитет бывает врождённым и приобретённым ; Память делает второй ответ быстрее ; Образ жизни влияет на защиту
+# ru | Экономика | Инфляция: причины и последствия | Курс «Макроэкономика»
+T Что такое инфляция? | Устойчивый рост общего уровня цен ; Покупательная способность денег падает ; Измеряется индексом цен
+2 Причины | Спрос: Денег больше, чем товаров ; Рост кредитования | Издержки: Дорожают сырьё и энергия ; Растут расходы на перевозку
+C Цена корзины при росте 10% в год | line | Условные единицы | Старт=100 ; 1 год=110 ; 2 года=121 ; 3 года=133.1 | Расчёт: сложный процент
+V Кто выигрывает и теряет | Выигрывают | Теряют | Кто: Заёмщики по фиксированной ставке / Держатели наличных ; Почему: Долг обесценивается / Сбережения тают
+T Меры центрального банка | Повышение ключевой ставки ; Контроль денежной массы ; Прозрачная коммуникация
+Z Инфляция снижает ценность сбережений ; Причины бывают со стороны спроса и издержек ; Умеренная инфляция управляема
+# en | Linguistics | How children acquire their first language | An introduction for language teachers
+T Key ideas | Children learn from everyday speech ; Understanding comes before speaking ; Errors show that rules are being learned
+L Stages of acquisition | Babbling: Repeated syllables ; One word: Naming people and things ; Two words: Simple combinations ; Sentences: Grammar develops
+2 Two explanations | Nature: Inborn capacity for language ; Similar stages everywhere | Nurture: Input from adults ; Interaction and feedback
+G Typical errors | Child says , Rule applied ; goed , Add -ed for the past ; foots , Add -s for the plural ; more big , Use more to compare
+T Lessons for the classroom | Give plenty of clear input ; Accept errors as progress ; Teach through real situations
+Z Acquisition follows predictable stages ; Both ability and input matter ; Errors are evidence of learning
+# en | Engineering | Renewable energy sources | Solar, wind and hydropower compared
+T Why renewables? | They are naturally replenished ; They emit little during operation ; They reduce dependence on fuel imports
+G Main sources | Source , Works best , Limitation ; Solar , Sunny regions , No output at night ; Wind , Open plains, coasts , Output varies ; Hydro , Mountain rivers , Needs a reservoir
+V Solar and wind | Solar | Wind | Moving parts: None in panels / Rotor and gearbox ; Best season: Summer / Often winter
+2 Storage options | Batteries: Fast response ; Short duration | Pumped hydro: Large capacity ; Needs suitable terrain
+T Challenges | Variable output ; Grid upgrades ; High initial cost
+Z No single source covers every need ; Storage and grids are as important as generation ; Local conditions decide the mix

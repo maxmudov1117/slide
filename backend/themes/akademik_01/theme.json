@@ -1,0 +1,73 @@
+{
+  "code": "akademik_01",
+  "name": "Akademik 01",
+  "family": "Akademik",
+  "premium": false,
+  "subjects": [
+    "Huquq",
+    "Pedagogika",
+    "Filologiya"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Source Serif 4",
+      "files": {
+        "regular": "SourceSerif4-700.ttf",
+        "bold": "SourceSerif4-700.ttf"
+      },
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Times New Roman",
+      "files": {
+        "regular": "LiberationSerif-Regular.ttf",
+        "bold": "LiberationSerif-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSerif (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": null,
+    "header_text": "accent2",
+    "band": [
+      null,
+      null
+    ],
+    "text": "tx1",
+    "sizes": [
+      20,
+      15
+    ],
+    "accent": "tx1",
+    "rule": "tx1"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent4",
+      "accent6",
+      "accent3",
+      "accent5"
+    ],
+    "text": "tx1",
+    "grid": "tx1",
+    "bar": "horizontal",
+    "gap": 70
+  },
+  "watermark": {
+    "x": 2.35,
+    "y": 7.05,
+    "color": "accent5"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.25
+    }
+  }
+}

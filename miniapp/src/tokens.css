@@ -1,0 +1,108 @@
+/* Yopdim design tokens. Every screen uses these values only. */
+:root {
+  color-scheme: light;
+
+  --bg: #F2F2F7;
+  --surface: #FFFFFF;
+  --surface-2: #E5E5EA;
+  --text: #000000;
+  --text-2: #5D5D63;
+  --line: #DCDCE0;
+  --field-line: #8A8A8F;
+  --accent: #D6F22E; /* lime: always a fill with black on it */
+  --on-accent: #000000;
+  --accent-text: #4F5F00; /* the same accent as text, lines and rings */
+  --accent-soft: #F1F8CC;
+  --danger: #B3261E;
+  --danger-soft: #FBE3E1;
+  --skeleton: #E0E0E5;
+  --scrim: rgb(0 0 0 / .4);
+  --bar: rgb(249 249 251 / .9);
+  --bar-solid: #F9F9FB;
+  --sheet: #F2F2F7;
+
+  /* Icon tiles, the same in both modes; the tinted labels below follow the mode */
+  --orange: #FF9F0A;
+  --green: #30B954;
+  --blue: #0A84FF;
+  --indigo: #5E5CE6;
+  --gray: #7C7C82;
+  --on-tile: #FFFFFF;
+  --wait: #8A4B00; --wait-soft: #FFEBCF;
+  --ok: #1B6E33; --ok-soft: #DCF5E3;
+  --go: #0757B0; --go-soft: #DCECFF;
+  --bad-soft: #FBE3E1;
+
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Roboto", "Segoe UI", sans-serif;
+  /* --text is the text size chosen in the phone (1 = usual). Titles are big already, so they grow less. */
+  --text: 1;
+  --fs-34: calc(34px * min(var(--text), 1.3));
+  --fs-28: calc(28px * min(var(--text), 1.4));
+  --fs-22: calc(22px * min(var(--text), 1.6));
+  --fs-17: calc(17px * var(--text));
+  --fs-15: calc(15px * var(--text));
+  --fs-13: calc(13px * var(--text));
+  --fs-tab: calc(13px * min(var(--text), 1.25)); /* four words have to fit side by side */
+
+  /* The phone's own edges plus Telegram's floating buttons (set by telegram-web-app.js) */
+  --safe-t: calc(max(env(safe-area-inset-top), var(--tg-safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-b: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  --lh-title: 1.18;
+  --lh-text: 1.4;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --edge: 16px;
+  --tap: 44px;
+
+  --r-slide: 8px;
+  --r-tile: 8px;
+  --r-btn: 14px;
+  --r-card: 14px;
+  --r-sheet: 20px;
+  --r-full: 999px;
+
+  --icon: 24px;
+  --icon-stroke: 1.75;
+
+  --t-fast: 200ms;
+  --t-med: 280ms;
+  --t-slow: 350ms;
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.063 32.9%, .996 39.5%, .987 43.8%, 1.002 55%, 1);
+  --glide: cubic-bezier(.32, .72, 0, 1);
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #1C1C1E;
+  --surface-2: #2C2C2E;
+  --text: #FFFFFF;
+  --text-2: #A0A0A7;
+  --line: #333336;
+  --field-line: #6C6C72;
+  --accent-text: #D6F22E;
+  --accent-soft: #2B300F;
+  --danger: #FF8A80;
+  --danger-soft: #3A1816;
+  --skeleton: #2A2A2D;
+  --scrim: rgb(0 0 0 / .6);
+  --bar: rgb(22 22 23 / .9);
+  --bar-solid: #161617;
+  --sheet: #1C1C1E;
+  --wait: #FFB84D; --wait-soft: #3B2A0C;
+  --ok: #4CD873; --ok-soft: #12331C;
+  --go: #6DB6FF; --go-soft: #0D2A4A;
+  --bad-soft: #3A1816;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 1ms; --t-med: 1ms; --t-slow: 1ms; }
+}

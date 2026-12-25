@@ -1,0 +1,84 @@
+{
+  "code": "tarixiy_03",
+  "name": "Koshin",
+  "family": "Tarixiy",
+  "premium": true,
+  "subjects": [
+    "Tarix",
+    "Arxitektura",
+    "Turizm"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Forum",
+      "files": {
+        "regular": "Forum-400.ttf",
+        "bold": "Forum-400.ttf"
+      },
+      "license": "SIL OFL 1.1",
+      "bold": false
+    },
+    "minor": {
+      "name": "Arial",
+      "files": {
+        "regular": "LiberationSans-Regular.ttf",
+        "bold": "LiberationSans-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSans (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": "accent1",
+    "header_text": "bg1",
+    "band": [
+      "bg2",
+      null
+    ],
+    "text": "tx1",
+    "sizes": [
+      19,
+      14,
+      13
+    ],
+    "accent": "accent6"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent3",
+      "accent6",
+      "accent5",
+      "tx1"
+    ],
+    "text": "tx1",
+    "grid": "accent3"
+  },
+  "watermark": {
+    "x": 1.0,
+    "y": 6.98,
+    "color": "tx1"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.18,
+      "pill": {
+        "name": "when",
+        "preset": "round2DiagRect",
+        "fills": [
+          "accent1",
+          "accent1"
+        ],
+        "adjust": [
+          0.3,
+          0
+        ]
+      }
+    }
+  }
+}

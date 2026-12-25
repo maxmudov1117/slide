@@ -1,0 +1,71 @@
+{
+  "code": "minimal_01",
+  "name": "Minimal 01",
+  "family": "Minimal",
+  "premium": false,
+  "subjects": [
+    "Menejment",
+    "Psixologiya"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Golos Text",
+      "files": {
+        "regular": "GolosText-700.ttf",
+        "bold": "GolosText-700.ttf"
+      },
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Arial",
+      "files": {
+        "regular": "LiberationSans-Regular.ttf",
+        "bold": "LiberationSans-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSans (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": null,
+    "header_text": "tx1",
+    "band": [
+      null,
+      null
+    ],
+    "text": "tx1",
+    "sizes": [
+      19,
+      14
+    ],
+    "accent": "accent6",
+    "rule": "accent3"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "tx1",
+      "accent3",
+      "accent4",
+      "accent6",
+      "bg2"
+    ],
+    "text": "tx1",
+    "grid": "accent3",
+    "gap": 120
+  },
+  "watermark": {
+    "x": 0.8,
+    "y": 6.95,
+    "color": "accent5"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.3
+    }
+  }
+}

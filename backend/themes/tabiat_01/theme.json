@@ -1,0 +1,84 @@
+{
+  "code": "tabiat_01",
+  "name": "Tabiat 01",
+  "family": "Tabiat",
+  "premium": false,
+  "subjects": [
+    "Biologiya",
+    "Tibbiyot",
+    "Ekologiya"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Nunito",
+      "files": {
+        "regular": "Nunito-400.ttf",
+        "bold": "Nunito-700.ttf"
+      },
+      "fallback": "Verdana",
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Calibri",
+      "files": {
+        "regular": "Carlito-Regular.ttf",
+        "bold": "Carlito-Bold.ttf"
+      },
+      "fallback": "Calibri",
+      "license": "Carlito: SIL OFL 1.1. PPTX ichida shrift fayli yo‘q, faqat nomi"
+    }
+  },
+  "table": {
+    "header_fill": "accent1",
+    "header_text": "bg1",
+    "band": [
+      "bg2",
+      "bg1"
+    ],
+    "text": "tx1",
+    "sizes": [
+      19,
+      15
+    ],
+    "accent": "accent6"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent3",
+      "accent6",
+      "accent4",
+      "accent5"
+    ],
+    "text": "tx1",
+    "grid": "accent3"
+  },
+  "watermark": {
+    "x": 4.75,
+    "y": 6.98,
+    "color": "bg2"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.22,
+      "pill": {
+        "name": "when",
+        "preset": "round2DiagRect",
+        "fills": [
+          "accent1",
+          "accent6"
+        ],
+        "adjust": [
+          0.36,
+          0
+        ]
+      }
+    }
+  }
+}

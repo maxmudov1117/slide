@@ -1,0 +1,72 @@
+{
+  "code": "tabiat_06",
+  "name": "Shafaq",
+  "family": "Tabiat",
+  "premium": true,
+  "subjects": [
+    "Astronomiya",
+    "Ekologiya",
+    "Geografiya"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Golos Text",
+      "files": {
+        "regular": "GolosText-700.ttf",
+        "bold": "GolosText-700.ttf"
+      },
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Arial",
+      "files": {
+        "regular": "LiberationSans-Regular.ttf",
+        "bold": "LiberationSans-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSans (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": null,
+    "header_text": "tx1",
+    "band": [
+      null,
+      null
+    ],
+    "rule": "accent2",
+    "text": "tx1",
+    "sizes": [
+      19,
+      14,
+      13
+    ],
+    "accent": "accent6"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent3",
+      "accent6",
+      "accent5",
+      "tx1"
+    ],
+    "text": "tx1",
+    "grid": "accent3"
+  },
+  "watermark": {
+    "x": 1.0,
+    "y": 6.98,
+    "color": "tx1"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.18
+    }
+  }
+}

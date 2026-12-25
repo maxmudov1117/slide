@@ -1,0 +1,7 @@
+line-length = 180
+target-version = "py313"
+[lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["E501", "E741", "DJ008", "DJ012", "B905", "B020", "UP047"]
+[lint.per-file-ignores]
+"tools/*" = ["E", "I", "B"]

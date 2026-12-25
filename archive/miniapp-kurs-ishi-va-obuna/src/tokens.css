@@ -1,0 +1,96 @@
+/* Yopdim design tokens. Every screen uses these values only. */
+:root {
+  color-scheme: light;
+
+  --bg: #F2F3F7;
+  --surface: #FFFFFF;
+  --surface-2: #E9EBF1;
+  --text: #11131A;
+  --text-2: #555B6B;
+  --line: #DDE0E8;
+  --field-line: #858B9A;
+  --accent: #0B7A6B;
+  --brand: #0B7A6B; /* logo green, the same in both modes */
+  --on-accent: #FFFFFF;
+  --accent-soft: #E7F6F3;
+  --warn: #8A5200;
+  --warn-soft: #FBEBD0;
+  --danger: #B3261E;
+  --danger-soft: #FBE3E1;
+  --skeleton: #E3E6ED;
+  --scrim: rgb(17 19 26 / .36);
+
+  /* Glass: tab bar, floating button, sheet and top bar only */
+  --glass-bg: rgb(255 255 255 / .84);
+  --glass-solid: #FFFFFF;
+  --glass-edge: rgb(255 255 255 / .9);
+  --glass-line: rgb(17 19 26 / .07);
+  --glass-shadow: 0 8px 28px rgb(17 19 26 / .12);
+  --glass-filter: blur(24px) saturate(180%);
+
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Roboto", "Segoe UI", sans-serif;
+  --fs-28: 28px;
+  --fs-22: 22px;
+  --fs-17: 17px;
+  --fs-15: 15px;
+  --fs-13: 13px;
+  --lh-title: 1.18;
+  --lh-text: 1.4;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --edge: 16px;
+  --tap: 44px;
+
+  --r-slide: 8px;
+  --r-btn: 16px;
+  --r-card: 20px;
+  --r-sheet: 32px;
+  --r-full: 999px;
+
+  --icon: 24px;
+  --icon-stroke: 1.75;
+
+  --t-fast: 200ms;
+  --t-med: 280ms;
+  --t-slow: 350ms;
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.063 32.9%, .996 39.5%, .987 43.8%, 1.002 55%, 1);
+  --glide: cubic-bezier(.32, .72, 0, 1);
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --bg: #0B0D12;
+  --surface: #171A21;
+  --surface-2: #232731;
+  --text: #F3F4F7;
+  --text-2: #A7ADBC;
+  --line: #2B303B;
+  --field-line: #6E7586;
+  --accent: #3CCBB4;
+  --on-accent: #06251F;
+  --accent-soft: #12352F;
+  --warn: #F2BE6A;
+  --warn-soft: #3A2A10;
+  --danger: #FF9A92;
+  --danger-soft: #401B19;
+  --skeleton: #20242D;
+  --scrim: rgb(0 0 0 / .56);
+
+  --glass-bg: rgb(30 34 43 / .88);
+  --glass-solid: #1E222B;
+  --glass-edge: rgb(255 255 255 / .14);
+  --glass-line: rgb(255 255 255 / .08);
+  --glass-shadow: 0 8px 28px rgb(0 0 0 / .44);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 1ms; --t-med: 1ms; --t-slow: 1ms; }
+}

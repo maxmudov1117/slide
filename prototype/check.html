@@ -1,0 +1,48 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Tekshiruv</title><pre id="out">...</pre>
+<script>
+/* Checks every width, mode and state for overflow, tap size and text contrast. Open in a browser. */
+const lum=c=>{const f=c.slice(0,3).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+const rgb=s=>{const m=s.match(/[\d.]+/g).map(Number);return[m[0],m[1],m[2],m[3]??1]};
+const over=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3]));
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+async function run(){
+  const bad=new Set();let n=0,minC=99;
+  const jobs=[];
+  for(const w of[360,390,430])for(const mode of["light","dark"])for(const screen of["home","form","gallery","outline","pay","status","kurs","orders","plan","profile"])for(const state of["ready","loading","empty","error"])jobs.push({w,mode,screen,state});
+  for(const w of[360,390,430])for(const mode of["light","dark"]){for(const sheet of["subject",...["akademik_01","minimal_01","tech_01","tabiat_01","tarixiy_01","ijodiy_01"]])jobs.push({w,mode,screen:"gallery",state:"ready",sheet});jobs.push({w,mode,screen:"gallery",state:"ready",picked:"tarixiy_01"})}
+  for(const w of[360,390,430])for(const mode of["light","dark"]){
+    for(const step of[2,3]){if(step==2)jobs.push({w,mode,screen:"form",state:"ready",step});for(const state of["ready","empty"])jobs.push({w,mode,screen:"kurs",state,step})}
+    for(const order of["queued","generating","done","failed","rejected"])jobs.push({w,mode,screen:"status",state:"ready",order});
+    for(const sub of["yes"])for(const screen of["home","plan","outline"])jobs.push({w,mode,screen,state:"ready",sub});
+    for(const [screen,sheet] of[["home","bmi"],["form","lang"],["plan","plansend"],["profile","wipe"]])jobs.push({w,mode,screen,state:"ready",sheet});
+    jobs.push({w,mode,screen:"outline",state:"ready",product:"kurs"},{w,mode,screen:"outline",state:"ready",edit:3});
+  }
+  const total=jobs.length;
+  await Promise.all([0,1,2,3,4,5].map(async()=>{const f=document.createElement("iframe");f.style="position:fixed;left:0;top:0;height:844px;border:0;opacity:.01";document.body.append(f);
+   while(jobs.length){const j=jobs.shift(),id=Object.values(j).join(" ");f.style.width=j.w+"px";
+    await new Promise(r=>{f.onload=r;f.src=`index.html?bare=1&mode=${j.mode}&screen=${j.screen}&state=${j.state}&w=${j.w}&order=${j.order||""}&sub=${j.sub||""}&product=${j.product||""}&n=${Math.random()}`});
+    const W=f.contentWindow,D=f.contentDocument;await Promise.race([D.fonts.ready,new Promise(r=>setTimeout(r,2500))]);
+    if(j.step){W.__S.form.step=j.step;W.__S.kurs.step=j.step;W.__render()} if(j.edit){W.__S.editing=j.edit;W.__render(true)} if(!D.querySelector("h1,h2,.sk"))bad.add(id+": bo‘sh ekran"); if(D.querySelectorAll(".btn.pri").length>1&&!j.sheet)bad.add(id+": bir nechta asosiy tugma");
+    if(j.picked){W.__S.picked=j.picked;W.__render()} if(j.sheet)W.__open(j.sheet);
+    const root=j.sheet?D.querySelector(".sheet"):D.querySelector(".app");
+    const sc=D.querySelector(".scroll");if(sc.scrollWidth>sc.clientWidth)bad.add(id+": gorizontal toshish");
+    for(const b of root.querySelectorAll("button,input,textarea")){const r=b.getBoundingClientRect();n++;if(r.width<43.9||r.height<43.9)bad.add(`${id}: kichik tugma ${Math.round(r.width)}x${Math.round(r.height)} ${b.textContent.trim().slice(0,20)}`)}
+    for(const e of root.querySelectorAll("*")){if(e.closest("svg,.page,.review"))continue;
+      if(![...e.childNodes].some(t=>t.nodeType==3&&t.data.trim()))continue;const cs=W.getComputedStyle(e);
+      const inSlide=e.closest(".slide");
+      const rg=D.createRange();rg.selectNodeContents(e);const r=rg.getBoundingClientRect();
+      if(inSlide){const s=inSlide.getBoundingClientRect();if(s.width>150&&(r.right>s.right+1||r.bottom>s.bottom+1||r.left<s.left-1||r.top<s.top-1))bad.add(`slayd toshdi: ${inSlide.ariaLabel}: ${e.textContent.slice(0,25)}`);}
+      else{if(e.scrollWidth>e.clientWidth+1&&cs.display!=="inline")bad.add(`${id}: matn toshdi ${e.textContent.slice(0,25)}`);
+       if(!e.closest(".rail")&&(r.right>j.w||r.left<0))bad.add(`${id}: ekrandan chiqdi ${e.textContent.slice(0,25)}`);}
+      // Slides place shapes with absolute layers, so their contrast is judged by eye and by palette
+      if(inSlide)continue;
+      let layers=[],x=e,glass=false;while(x&&x!==D.documentElement){const c=rgb(W.getComputedStyle(x).backgroundColor);if(c[3]>0){layers.push(c);if(c[3]===1)break;if(x.classList.contains("glass")){glass=true;break}}x=x.parentElement}
+      const bases=glass?[[0,0,0],[255,255,255]]:[layers.pop()||[255,255,255]];
+      for(const base of bases){let bg=base.slice(0,3);for(const l of [...layers].reverse())bg=over(l,bg);const c=ratio(over(rgb(cs.color),bg),bg);n++;minC=Math.min(minC,c);if(c<4.5)bad.add(`${j.mode} kontrast ${c.toFixed(2)}: ${e.textContent.trim().slice(0,25)}`)}
+    }}
+   f.remove()}));
+  document.getElementById("out").textContent=`Ko‘rinishlar: ${total}\nTekshiruvlar: ${n}\nEng past kontrast: ${minC.toFixed(2)}\nMuammolar: ${bad.size}\n`+[...bad].join("\n");
+  document.title="done";
+}
+run();
+</script>

@@ -1,0 +1,56 @@
+/* Slide previews. Units are cqw, so 1cqw = 1% of the slide width at any size. */
+.slide { container-type: inline-size; position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: var(--r-slide); width: 100%; }
+.slide > .in { position: absolute; inset: 0; font-size: 2.6cqw; line-height: 1.35; }
+.slide * { box-sizing: border-box; margin: 0; }
+.slide h4 { font-weight: inherit; font-size: 5cqw; line-height: 1.12; }
+.slide ul { list-style: none; padding: 0; }
+.slide svg { display: block; }
+.slide .abs { position: absolute; }
+.slide small { font-size: 1.9cqw; }
+
+/* 1. Akademik: serif, hairlines, wide left margin, centred section mark */
+.t-akademik { background: #FFFFFF; color: #1B2A41; font-family: "Source Serif 4", Georgia, serif; }
+.t-akademik::before { content: ""; position: absolute; left: 14cqw; top: 0; bottom: 0; width: 1px; background: #C9CFDA; }
+.t-akademik .mark { left: 0; width: 14cqw; text-align: center; color: #7A1F2B; font-size: 4.4cqw; }
+.t-akademik h4 { font-weight: 600; }
+.t-akademik .head { left: 19cqw; right: 7cqw; top: 6.4cqw; padding-bottom: 2.4cqw; border-bottom: 1px solid #1B2A41; }
+.t-akademik .cols { left: 19cqw; right: 7cqw; top: 20cqw; display: grid; grid-template-columns: 1fr 1fr; }
+.t-akademik .cols > div + div { border-left: 1px solid #C9CFDA; padding-left: 4cqw; }
+.t-akademik .cols > div:first-child { padding-right: 4cqw; }
+.t-akademik .cols b { display: block; font-style: italic; font-weight: 600; font-size: 3.2cqw; color: #7A1F2B; margin-bottom: 1.8cqw; }
+.t-akademik li { padding: 1.3cqw 0; border-bottom: 1px solid #E4E7ED; }
+
+/* 2. Minimal: one oversized phrase, one dot of colour, nothing else */
+.t-minimal { background: #F7F6F3; color: #161616; font-family: "Manrope", "Inter", sans-serif; }
+.t-minimal h4 { font-weight: 800; letter-spacing: -.035em; }
+.t-minimal .dot { background: #E2491F; border-radius: 50%; }
+.t-minimal .lbl { color: #6A6862; font-weight: 600; font-size: 2.2cqw; }
+
+/* 3. Tech: dark grid, mono labels, outlined blocks */
+.t-tech { background: #0E141B; color: #E7ECF2; font-family: "IBM Plex Sans", "Inter", sans-serif; background-image: linear-gradient(#1A232E 1px, transparent 1px), linear-gradient(90deg, #1A232E 1px, transparent 1px); background-size: 5cqw 5cqw; }
+.t-tech > .in { background-image: linear-gradient(#1A232E 1px, transparent 1px), linear-gradient(90deg, #1A232E 1px, transparent 1px); background-size: 5cqw 5cqw; }
+.t-tech h4 { font-weight: 600; }
+.t-tech .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; color: #FFB547; font-size: 2.1cqw; }
+.t-tech .box { background: #0E141B; border: 1px solid #44536A; padding: 3cqw; }
+.t-tech li { padding: .9cqw 0; }
+
+/* 4. Tabiat: leaf shapes cut the frame, soft rounded panels */
+.t-tabiat { background: #F5F1E4; color: #23402B; font-family: "Nunito", "Inter", sans-serif; }
+.t-tabiat h4 { font-weight: 800; }
+.t-tabiat .pan { padding: 4cqw 4cqw; border-radius: 9cqw 3cqw 9cqw 3cqw; font-weight: 600; }
+.t-tabiat .pan b { display: block; font-weight: 800; font-size: 3.4cqw; line-height: 1.15; margin-bottom: 1.6cqw; }
+.t-tabiat li { padding: .6cqw 0; }
+
+/* 5. Tarixiy: paper, girih border, arch, centred axis */
+.t-tarixiy { background: #EFE4CC; color: #3A2718; font-family: "Lora", Georgia, serif; text-align: center; }
+.t-tarixiy h4 { font-family: "Forum", "Lora", Georgia, serif; font-size: 6.4cqw; line-height: 1.05; }
+.t-tarixiy .band { left: 0; right: 0; height: 5cqw; color: #1F4E6B; }
+.t-tarixiy .arch { background: #F8F0DE; border: 1px solid #A3542F; border-radius: 50% 50% 0 0 / 34% 34% 0 0; padding: 7.5cqw 3cqw 2cqw; }
+.t-tarixiy .arch b { display: block; font-family: "Forum", "Lora", serif; font-weight: 400; font-size: 3.8cqw; color: #8A3B1C; margin-bottom: 1cqw; }
+
+/* 6. Ijodiy: full-bleed blocks, giant numerals, no margins */
+.t-ijodiy { background: #FFD337; color: #17151F; font-family: "Unbounded", "Manrope", sans-serif; }
+.t-ijodiy h4 { font-weight: 800; letter-spacing: -.02em; }
+.t-ijodiy .num { font-weight: 900; line-height: .8; letter-spacing: -.05em; }
+.t-ijodiy .blk { display: flex; flex-direction: column; justify-content: space-between; padding: 4cqw; }
+.t-ijodiy p, .t-ijodiy li { font-family: "Manrope", "Inter", sans-serif; font-weight: 700; }

@@ -1,0 +1,249 @@
+{
+ "subject": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat",
+ "language": "uz-Latn",
+ "author": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy",
+ "organization": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega",
+ "slides": [
+  {
+   "layout": "title",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari",
+   "subtitle": "texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston iqtisodiyotida raqamli"
+  },
+  {
+   "layout": "agenda",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy",
+   "items": [
+    "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy",
+    "iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+    "raqamli texnologiyalarni joriy etishning asosiy",
+    "texnologiyalarni joriy etishning asosiy yo‘nalishlari",
+    "joriy etishning asosiy yo‘nalishlari g‘oyat muhim",
+    "etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega",
+    "asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega",
+    "yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston"
+   ]
+  },
+  {
+   "layout": "section",
+   "number": "12",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+   "text": "raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston iqtisodiyotida"
+  },
+  {
+   "layout": "text",
+   "title": "iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy",
+   "items": [
+    "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim",
+    "iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega",
+    "raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston",
+    "texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston iqtisodiyotida",
+    "joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston iqtisodiyotida raqamli"
+   ]
+  },
+  {
+   "layout": "image_text",
+   "title": "raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat",
+   "image": "barg.png",
+   "credit": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy",
+   "text": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston"
+  },
+  {
+   "layout": "two_column",
+   "title": "texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim",
+   "columns": [
+    {
+     "heading": "O‘zbekiston iqtisodiyotida raqamli",
+     "items": [
+      "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy",
+      "iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+      "raqamli texnologiyalarni joriy etishning asosiy",
+      "texnologiyalarni joriy etishning asosiy yo‘nalishlari"
+     ]
+    },
+    {
+     "heading": "joriy etishning asosiy",
+     "items": [
+      "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy",
+      "iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+      "raqamli texnologiyalarni joriy etishning asosiy",
+      "texnologiyalarni joriy etishning asosiy yo‘nalishlari"
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "timeline",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+   "steps": [
+    {
+     "when": "etishning",
+     "text": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning"
+    },
+    {
+     "when": "asosiy",
+     "text": "iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy"
+    },
+    {
+     "when": "yo‘nalishlari",
+     "text": "raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat"
+    },
+    {
+     "when": "g‘oyat muhim",
+     "text": "texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim"
+    },
+    {
+     "when": "muhim",
+     "text": "joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega"
+    }
+   ]
+  },
+  {
+   "layout": "table",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+   "rows": [
+    [
+     "O‘zbekiston iqtisodiyotida",
+     "iqtisodiyotida raqamli",
+     "raqamli texnologiyalarni",
+     "texnologiyalarni joriy"
+    ],
+    [
+     "O‘zbekiston iqtisodiyotida",
+     "iqtisodiyotida raqamli",
+     "raqamli texnologiyalarni",
+     "texnologiyalarni joriy"
+    ],
+    [
+     "O‘zbekiston iqtisodiyotida",
+     "iqtisodiyotida raqamli",
+     "raqamli texnologiyalarni",
+     "texnologiyalarni joriy"
+    ],
+    [
+     "O‘zbekiston iqtisodiyotida",
+     "iqtisodiyotida raqamli",
+     "raqamli texnologiyalarni",
+     "texnologiyalarni joriy"
+    ],
+    [
+     "O‘zbekiston iqtisodiyotida",
+     "iqtisodiyotida raqamli",
+     "raqamli texnologiyalarni",
+     "texnologiyalarni joriy"
+    ],
+    [
+     "O‘zbekiston iqtisodiyotida",
+     "iqtisodiyotida raqamli",
+     "raqamli texnologiyalarni",
+     "texnologiyalarni joriy"
+    ]
+   ],
+   "source": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega"
+  },
+  {
+   "layout": "chart",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+   "kind": "bar",
+   "unit": "O‘zbekiston iqtisodiyotida raqamli",
+   "points": [
+    {
+     "label": "O‘zbekiston",
+     "value": 10
+    },
+    {
+     "label": "iqtisodiyotida raqamli",
+     "value": 17
+    },
+    {
+     "label": "raqamli",
+     "value": 24
+    },
+    {
+     "label": "texnologiyalarni joriy",
+     "value": 31
+    },
+    {
+     "label": "joriy etishning asosiy",
+     "value": 38
+    },
+    {
+     "label": "etishning asosiy",
+     "value": 45
+    }
+   ],
+   "source": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega"
+  },
+  {
+   "layout": "chart",
+   "title": "raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat",
+   "kind": "pie",
+   "points": [
+    {
+     "label": "O‘zbekiston",
+     "value": 10
+    },
+    {
+     "label": "iqtisodiyotida raqamli",
+     "value": 15
+    },
+    {
+     "label": "raqamli",
+     "value": 20
+    },
+    {
+     "label": "texnologiyalarni joriy",
+     "value": 25
+    },
+    {
+     "label": "joriy etishning asosiy",
+     "value": 30
+    }
+   ],
+   "source": "[manba kerak]"
+  },
+  {
+   "layout": "comparison",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning",
+   "left": "O‘zbekiston iqtisodiyotida",
+   "right": "texnologiyalarni joriy",
+   "criteria": [
+    {
+     "name": "O‘zbekiston",
+     "left": "O‘zbekiston iqtisodiyotida raqamli",
+     "right": "raqamli texnologiyalarni joriy etishning"
+    },
+    {
+     "name": "iqtisodiyotida raqamli",
+     "left": "iqtisodiyotida raqamli texnologiyalarni",
+     "right": "texnologiyalarni joriy etishning asosiy"
+    },
+    {
+     "name": "raqamli",
+     "left": "raqamli texnologiyalarni joriy etishning",
+     "right": "joriy etishning asosiy yo‘nalishlari g‘oyat"
+    },
+    {
+     "name": "texnologiyalarni joriy",
+     "left": "texnologiyalarni joriy etishning asosiy",
+     "right": "etishning asosiy yo‘nalishlari g‘oyat muhim"
+    }
+   ]
+  },
+  {
+   "layout": "quote",
+   "text": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim",
+   "author": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy",
+   "source": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega"
+  },
+  {
+   "layout": "summary",
+   "title": "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy",
+   "items": [
+    "O‘zbekiston iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat",
+    "iqtisodiyotida raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim",
+    "raqamli texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega",
+    "texnologiyalarni joriy etishning asosiy yo‘nalishlari g‘oyat muhim ahamiyatga ega O‘zbekiston"
+   ]
+  }
+ ]
+}

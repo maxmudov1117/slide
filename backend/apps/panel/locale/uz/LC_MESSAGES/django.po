@@ -1,0 +1,265 @@
+# Words that Django's own Uzbek translation lacks. After a change: python3 scripts/locale.py
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: uz\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Save"
+msgstr "Saqlash"
+
+msgid "Save and continue editing"
+msgstr "Saqlab, shu yerda qolish"
+
+msgid "Save and add another"
+msgstr "Saqlab, yana qo‘shish"
+
+msgid "Save as new"
+msgstr "Yangi qilib saqlash"
+
+msgid "Save and view"
+msgstr "Saqlab ko‘rish"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "Search"
+msgstr "Izlash"
+
+msgid "Filter"
+msgstr "Saralash"
+
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s bo‘yicha "
+
+msgid "History"
+msgstr "Tarix"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Log in"
+msgstr "Kirish"
+
+msgid "Log out"
+msgstr "Chiqish"
+
+msgid "Continue"
+msgstr "Davom etish"
+
+msgid "Username:"
+msgstr "Login:"
+
+msgid "Password:"
+msgstr "Parol:"
+
+msgid "Username"
+msgstr "Login"
+
+msgid "username"
+msgstr "login"
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "password"
+msgstr "parol"
+
+msgid "OTP Device:"
+msgstr "Kod qurilmasi:"
+
+msgid "OTP Token:"
+msgstr "Telefondagi kod:"
+
+msgid "Get OTP Challenge"
+msgstr "Kod so‘rash"
+
+msgid "Please enter your OTP token."
+msgstr "Telefondagi kodni yozing."
+
+msgid "Invalid token. Please make sure you have entered it correctly."
+msgstr "Kod noto‘g‘ri. Ilovadagi yangi kodni yozing."
+
+msgid "Show counts"
+msgstr "Sonini ko‘rsatish"
+
+msgid "Hide counts"
+msgstr "Sonini yashirish"
+
+msgid "Clear all filters"
+msgstr "Saralashni tozalash"
+
+msgid "Show all"
+msgstr "Hammasi"
+
+msgid "Add %(name)s"
+msgstr "Qo‘shish: %(name)s"
+
+msgid "Add %s"
+msgstr "Qo‘shish: %s"
+
+msgid "Change %s"
+msgstr "%s"
+
+msgid "View %s"
+msgstr "%s"
+
+msgid "Skip to main content"
+msgstr "Asosiy qismga o‘tish"
+
+msgid "Pagination %(name)s"
+msgstr "%(name)s sahifalari"
+
+msgid "Search %(name)s"
+msgstr "Izlash"
+
+msgid "Run"
+msgstr "Bajarish"
+
+msgid "Action"
+msgstr "Amal"
+
+msgid "Action:"
+msgstr "Amal:"
+
+msgid "Run the selected action"
+msgstr "Tanlangan amalni bajarish"
+
+msgid "Please correct the error below."
+msgstr "Quyidagi xatoni tuzating."
+
+msgid "Please correct the errors below."
+msgstr "Quyidagi xatolarni tuzating."
+
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "O‘chirildi: %(count)d %(items)s."
+
+msgid "Date/time"
+msgstr "Vaqti"
+
+msgid "User"
+msgstr "Kim"
+
+msgid "Change history: %s"
+msgstr "O‘zgarishlar: %s"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Rang: telefondagidek"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Rang: yorug‘"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Rang: qorong‘i"
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "“{obj}” saqlandi."
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "“{obj}” qo‘shildi."
+
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "“%(obj)s” o‘chirildi."
+
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "“{obj}” saqlandi."
+
+msgid "The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "“{obj}” qo‘shildi."
+
+msgid "Delete"
+msgstr "O‘chirish"
+
+msgid "Remove"
+msgstr "Olib tashlash"
+
+msgid "Yes, I’m sure"
+msgstr "Ha, o‘chirilsin"
+
+msgid "No, take me back"
+msgstr "Yo‘q, orqaga"
+
+msgid "Are you sure?"
+msgstr "Aniqmi?"
+
+msgid "None"
+msgstr "Yo‘q"
+
+msgid "Unknown"
+msgstr "Noma’lum"
+
+msgid "Empty"
+msgstr "Bo‘sh"
+
+msgid "Any date"
+msgstr "Istalgan kun"
+
+msgid "Password change"
+msgstr "Parolni o‘zgartirish"
+
+msgid "Change my password"
+msgstr "Parolni almashtirish"
+
+msgid "Old password"
+msgstr "Eski parol"
+
+msgid "New password"
+msgstr "Yangi parol"
+
+msgid "New password confirmation"
+msgstr "Yangi parol, yana bir marta"
+
+msgid "Please enter the correct %(username)s and password for a staff account. Note that both fields may be case-sensitive."
+msgstr "Login yoki parol noto‘g‘ri. Katta-kichik harflarga e’tibor bering."
+
+msgid "users"
+msgstr "panelga kirish"
+
+msgid "user"
+msgstr "foydalanuvchi"
+
+msgid "first name"
+msgstr "ism"
+
+msgid "last name"
+msgstr "familiya"
+
+msgid "email address"
+msgstr "email"
+
+msgid "active"
+msgstr "faol"
+
+msgid "staff status"
+msgstr "panelga kira oladi"
+
+msgid "superuser status"
+msgstr "hamma huquqi bor"
+
+msgid "last login"
+msgstr "oxirgi kirish"
+
+msgid "date joined"
+msgstr "qo‘shilgan vaqti"
+
+msgid "Personal info"
+msgstr "Shaxsiy ma’lumot"
+
+msgid "Permissions"
+msgstr "Huquqlar"
+
+msgid "Important dates"
+msgstr "Vaqtlar"
+
+msgid "user permissions"
+msgstr "alohida huquqlar"
+
+msgid "This field is required."
+msgstr "Bu maydonni to‘ldiring."
+
+msgid "Enter a whole number."
+msgstr "Butun son yozing."
+
+msgid "Enter a number."
+msgstr "Son yozing."
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s ta topildi"

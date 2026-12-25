@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><title>Yo‘l sinovi</title><body><pre id="out">...</pre>
+<script type="module">
+/* A student's whole journey through the real app, by clicking. */
+import { Phone, wait } from './kit.js'
+const L = [], ok = (n, c) => L.push((c ? 'OK    ' : 'XATO  ') + n), p = new Phone(390)
+const uz = { 'yopdim-seen': true, 'yopdim-lang': 'uz', 'yopdim-look': 'light' }
+const order = async (topic, count, theme, step = 'Rejani tasdiqlash') => {
+  await p.tap('Slayd tayyorlash'); p.type('Fan', 'Biologiya'); p.type('Mavzu', topic); await p.tap('Davom etish')
+  p.set(p.d.querySelector('input[type=range]'), count); await wait(60); await p.tap('Dizayn tanlash')
+  await p.until(() => p.d.querySelector('.grid button')); [...p.d.querySelectorAll('.grid button')].find((b) => b.textContent.includes(theme)).click(); await p.tap('Shu dizaynni'); await p.tap('Reja tuzish'); await p.until(() => p.d.querySelector('.otext')); await p.tap(step)
+}
+try {
+  await p.open('')
+  ok('birinchi kirish ekrani', p.has('Mavzu sizdan')); await p.tap('Русский'); ok('til darrov almashadi', p.has('Тема ваша')); await p.tap('Начать'); await p.see('Закажите слайды')
+  await p.tap('Создать слайды'); ok('ruscha ilovada slayd tili ruscha', p.d.querySelector('.cards [aria-checked=true]').textContent.includes('Русский')); await wait(50)
+  await p.open('', false, uz); await p.tap('Slayd tayyorlash'); await p.tap('Davom etish'); ok('bo‘sh forma o‘tmaydi', p.has('Fan nomini yozing') && p.has('kamida 5 ta belgi'))
+  await p.tap('Ўзбекча'); p.type('Fan', 'Tarix'); p.type('Mavzu', '<b>Амир Темур</b> даври'); await p.tap('Davom etish'); await p.see('Hajm va fayl')
+  const r = p.d.querySelector('input[type=range]'); await p.see('Bepul'); p.set(r, 11); await p.see('7 700 so‘m'); ok('10 tagacha bepul, 11 tasi 7 700', true); await p.tap('Bitta kamaytirish'); await p.see('Bepul'); ok('kamaytirsa yana bepul', true)
+  await p.tap('Dizayn tanlash'); await p.see('Tarix uchun mos'); ok('tarixga Tarixiy birinchi tavsiya', (await p.until(() => p.d.querySelector('.rec'))).textContent.includes('Tarixiy'))
+  ok('dizayn tanlanmaguncha tugma yo‘q', !p.btn('Reja tuzish')); p.d.querySelector('.rec').click(); await p.tap('Shu dizaynni'); await p.see('7 000 so‘m'); ok('premium dizayn bepulga kirmaydi', true)
+  await p.tap('Reja tuzish'); await p.see('Reja tuzilmoqda'); const rows = () => [...p.d.querySelectorAll('.otext')].map((x) => x.textContent); await p.until(() => rows().length === 10)
+  ok('reja tanlangan tilda', rows()[2] === 'Мавзунинг долзарблиги'); ok('HTML matn bo‘lib chiqadi', rows()[0] === '<b>Амир Темур</b> даври')
+  p.d.querySelectorAll('.del')[0].click(); await p.see('6 300 so‘m'); await p.tap('Qaytarish'); await p.see('7 000 so‘m'); ok('o‘chirish va qaytarish', rows().length === 10)
+  const [a, b] = rows().slice(2, 4), g = p.d.querySelectorAll('.grip')[0], P = (el, t, y) => el.dispatchEvent(new p.w.PointerEvent(t, { bubbles: true, clientY: y, pointerId: 1 }))
+  P(g, 'pointerdown', 400); P(p.w, 'pointermove', 440); await wait(60); P(p.w, 'pointermove', 500); await wait(60); P(p.w, 'pointerup', 500); await wait(60); ok('barmoq bilan ikki qator surildi', rows()[4] === a && rows()[2] === b)
+  p.d.querySelectorAll('.grip')[0].dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); await wait(50); ok('titul va reja joyida qoladi', rows()[2] === b)
+  await p.tap('Band qo‘shish'); p.d.querySelector('.oi input').dispatchEvent(new p.w.FocusEvent('focusout', { bubbles: true })); await wait(80); ok('nomsiz band nom oladi', p.has('Nomsiz band')); await p.see('7 700 so‘m')
+  await p.tap('Orqaga'); await p.see('Dizayn tanlash'); await p.tap('Reja tuzish'); await wait(150); ok('orqaga borib kelsa reja saqlanadi', rows().length === 11)
+  await p.tap('Rejani tasdiqlash'); await p.see('Buyurtma SL-1001'); ok('to‘lov: summa va xabar', p.has('7 700 so‘m') && p.has('O‘zbek (kirill)') && p.has('Tarixiy 01'))
+  await p.tap('Adminga yozish'); await p.see('To‘lov kutilmoqda'); await p.tap('Rad etish'); await p.see('Summa mos kelmadi'); ok('rad etilgan buyurtma', !!p.btn('Adminga yozish'))
+  await p.tap('Orqaga'); await p.see('SL-1001'); ok('buyurtma bosh sahifada', p.has('To‘lov rad etildi'))
+  await order('Fotosintez jarayoni', 10, 'Tabiat'); await p.see('Navbatda'); ok('bepul buyurtma to‘lovsiz navbatga', p.has('To‘lov kerak emas')); await p.see('slayddan', 9000); await p.see('Fayl bot chatingizga', 14000); ok('tayyor va yuklab olish', !!p.btn('Faylni yuklab olish') && p.has('Yopdim” yozuvi'))
+  await p.tap('Orqaga'); ok('bepul huquq ishlatildi', await p.see('Har slayd 700 so‘m'))
+  await order('Hujayra tuzilishi', 5, 'Minimal'); await p.see('3 500 so‘m'); await p.tap('Adminga yozish'); await p.tap('Xato bilan'); await p.see('Pulingiz yo‘qolmaydi', 12000); await p.tap('Qayta tayyorlash'); await p.see('Fayl bot chatingizga', 14000); ok('xatodan keyin bepul qayta tayyorlandi', true)
+  await p.tap('Orqaga'); await p.tap('Obuna'); await p.tap('Obuna so‘rash'); await p.see('OB-'); await p.tap('Test: obunani yoqish'); await p.see('60 slayddan 60 tasi'); ok('obuna yoqildi', true)
+  await p.tap('Bosh sahifa'); await order('Genetika asoslari', 12, 'Ijodiy'); await p.see('Navbatda'); ok('obunada to‘lov va yozuv yo‘q', !p.has('Yopdim” yozuvi')); await p.tap('Orqaga'); await p.tap('Obuna'); await p.see('60 slayddan 48 tasi'); ok('obunadan 12 slayd yechildi', true)
+  await p.tap('Buyurtmalar'); await p.until(() => p.d.querySelectorAll('.row').length >= 4); await p.tap('Muammoli'); ok('filtr', p.d.querySelectorAll('.list .row').length === 1)
+  await p.tap('Sozlamalar'); await p.see('Ilova tili'); ok('sozlamalarda shaxsiy ma’lumot so‘ralmaydi', !p.has('F.I.Sh.') && !p.d.querySelector('input'))
+  await p.tap('Bosh sahifa'); await p.tap('Kurs ishi'); await p.tap('Davom etish'); ok('kurs ishi: bo‘sh forma o‘tmaydi', p.has('Fan nomini yozing'))
+  p.type('Fan', 'Bank ishi'); p.type('Mavzu', 'Kichik biznesni kreditlash'); await p.tap('Davom etish'); await p.see('30 000 so‘m'); await p.tap('40'); await p.see('40 000 so‘m'); ok('sahifa soni narxni o‘zgartiradi', true); await p.tap('Glossariy')
+  await p.tap('Titulga o‘tish'); await p.see('Titul varag‘i'); await p.tap('Reja tuzish'); ok('titul to‘lmasa o‘tmaydi', p.d.querySelectorAll('[aria-invalid=true]').length === 7)
+  for (const [k, v] of [['F.I.Sh.', 'Yusupova Madina'], ['OTM', 'Toshkent davlat iqtisodiyot universiteti'], ['Fakultet', 'Moliya'], ['Yo‘nalish', 'Bank ishi'], ['Kurs', '3'], ['Guruh', 'BI-31'], ['Shahar', 'Toshkent']]) p.type(k, v)
+  await wait(80); const paper = p.d.querySelector('.sheet-a4').textContent; ok('titul jonli to‘ladi', paper.includes('BI-31 guruh') && paper.includes('Kichik biznesni kreditlash') && paper.includes('________________'))
+  await p.tap('Orqaga'); await p.see('Hajm va tarkib'); await p.tap('Titulga o‘tish'); ok('orqaga qaytsa ma’lumot saqlanadi', p.d.querySelector('.field input').value === 'Yusupova Madina')
+  await p.tap('Reja tuzish'); await p.until(() => p.d.querySelector('.otext')); ok('reja: 2 bob, 6 band, glossariy', p.has('II bob') && p.d.querySelectorAll('.grip').length === 6 && p.has('Glossariy') && !p.has('Ilovalar') && !p.d.querySelector('.del'))
+  const gr = p.d.querySelectorAll('.grip'), w0 = rows(); gr[0].dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); await wait(60); ok('band bob ichida suriladi, raqami joyida', rows()[2] === w0[3] && p.d.querySelectorAll('.oi .no')[0].textContent === '1.1')
+  p.d.querySelectorAll('.grip')[2].dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); await wait(60); ok('band boshqa bobga o‘tib ketmaydi', rows()[5] === 'II bob. Amaliy tahlil')
+  await p.tap('Rejani tasdiqlash'); await p.see('KI-'); ok('kurs ishi to‘lovi', p.has('40 000 so‘m') && p.has('kurs ishi kerak: 40 bet') && !p.has('Dizayn:')); await p.tap('Adminga yozish'); await p.tap('To‘lovni tasdiqlash'); await p.see('betdan', 9000); await p.see('Fayl bot chatingizga', 20000); ok('kurs ishi tayyor holatiga yetdi', true)
+  await p.tap('Yana kurs ishi'); p.type('Fan', 'Moliya'); p.type('Mavzu', 'Byudjet tizimi'); await p.tap('Davom etish'); await p.tap('Titulga o‘tish'); ok('keyingi kurs ishida titul o‘zi to‘ladi', p.d.querySelector('.field input').value === 'Yusupova Madina')
+  await p.open('', true); await p.tap('Sozlamalar')
+  await p.tap('Ma’lumotlarimni'); await p.see('qaytarib bo‘lmaydi'); p.d.defaultView.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape' })); await wait(80); ok('Escape oynani yopadi', !p.d.querySelector('.sheet'))
+  await p.tap('Ma’lumotlarimni'); await p.tap('Butunlay'); await p.see('Birinchi taqdimot bepul'); await p.see('Hali buyurtma yo‘q'); await p.tap('Slayd tayyorlash'); ok('hammasi o‘chdi, qoralama ham', p.d.querySelector('.field input').value === ''); await p.tap('Orqaga'); ok('kurs ishi ma’lumoti ham o‘chdi', JSON.parse(localStorage.getItem('yopdim-work-1')).title.name === '')
+} catch (e) { L.push('XATO  ' + e.message) }
+document.getElementById('out').textContent = L.join('\n') + `\nXatolar: ${L.filter((x) => x[0] === 'X').length} / ${L.length}\nTUGADI`
+</script>

@@ -1,0 +1,17 @@
+# Copy to .env and fill in. Never commit .env.
+DEV_MODE=false
+SECRET_KEY=change-me-to-a-long-random-string
+# From @BotFather
+BOT_TOKEN=
+BOT_USERNAME=yopdimbot
+WEBAPP_URL=https://yopdim.uz
+# Comma-separated Telegram numeric IDs that may approve payments
+ADMIN_TELEGRAM_IDS=
+# Shown to buyers on the website. Never put CVV, PIN or SMS codes anywhere.
+CARD_NUMBER=
+CARD_HOLDER=
+ANTHROPIC_API_KEY=
+AI_MODEL_FREE=claude-haiku-5-5
+AI_MODEL_PAID=claude-sonnet-5-6
+AI_DAILY_BUDGET_USD=5
+POSTGRES_PASSWORD=change-me

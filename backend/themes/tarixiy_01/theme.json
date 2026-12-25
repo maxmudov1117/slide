@@ -1,0 +1,84 @@
+{
+  "code": "tarixiy_01",
+  "name": "Tarixiy 01",
+  "family": "Tarixiy",
+  "premium": true,
+  "subjects": [
+    "Tarix",
+    "Adabiyot",
+    "San’at"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Forum",
+      "files": {
+        "regular": "Forum-400.ttf",
+        "bold": "Forum-400.ttf"
+      },
+      "license": "SIL OFL 1.1",
+      "bold": false
+    },
+    "minor": {
+      "name": "Times New Roman",
+      "files": {
+        "regular": "LiberationSerif-Regular.ttf",
+        "bold": "LiberationSerif-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSerif (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": "accent1",
+    "header_text": "bg2",
+    "band": [
+      "bg1",
+      "bg2"
+    ],
+    "text": "tx1",
+    "sizes": [
+      20,
+      15
+    ],
+    "accent": "accent6",
+    "rule": "accent4"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent4",
+      "accent3",
+      "accent6",
+      "accent5"
+    ],
+    "text": "tx1",
+    "grid": "accent2",
+    "gap": 85
+  },
+  "watermark": {
+    "x": 0.3,
+    "y": 7.08,
+    "color": "bg2"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.2,
+      "pill": {
+        "name": "when",
+        "preset": "plaque",
+        "fills": [
+          "accent1",
+          "accent6"
+        ],
+        "adjust": [
+          0.2
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}{% load panel %}
+{% block content_title %}<h1>Bugun <small>{% now "j-F, l" %}</small></h1>{% endblock %}
+{% block content %}
+<div class="cards">
+  <a class="card" href="{% url "admin:pul" %}"><small>Tushum</small><b>{{ money.net|digits }}</b><small>so‘m{% if money.back %}, {{ money.back|digits }} qaytarildi{% endif %}</small></a>
+  <a class="card" href="{% url "admin:orders_order_changelist" %}"><small>Buyurtma</small><b>{{ orders }}</b><small>{{ done }} tasi tayyor bo‘ldi</small></a>
+  <a class="card" href="{% url "admin:accounts_sitesettings_changelist" %}"><small>AI xarajati</small><b>${{ money.ai|floatformat:"2u" }}</b><small>chegara ${{ limit|floatformat:"-2u" }}</small></a>
+  <a class="card" href="{% url "admin:accounts_customer_changelist" %}"><small>Yangi mijoz</small><b>{{ customers }}</b><small>{{ paying }} tasi to‘ladi</small></a>
+</div>
+{% if notes %}<section><h2>Diqqat</h2><ul class="box notes">{% for n in notes %}<li>{% icon "alert" %}<span>{{ n }}</span></li>{% endfor %}</ul></section>{% endif %}
+<section><h2>Sizni kutmoqda</h2><div class="box">
+{% for w in waiting %}<a class="line" href="{% url w.url %}?status__exact={{ w.status }}">{% icon w.icon %}<span class="g">{{ w.label }}</span><span class="chip {{ w.tone }}">{{ w.n }} ta</span>{% icon "next" %}</a>
+{% empty %}<p class="line quiet">Hozir hech narsa kutmayapti.</p>{% endfor %}</div>
+{% if waiting %}<p class="hint">To‘lov va kurs ishlari admin botda tasdiqlanadi, bu yerda faqat ko‘rinadi.</p>{% endif %}</section>
+<section><h2>Oxirgi buyurtmalar</h2><div class="box">
+{% for o in last %}<a class="line" href="{% url "admin:orders_order_change" o.pk %}"><span class="g two"><b>{{ o.topic }}</b><small>{{ o.code }}, {{ o.slides_count }} {% if o.is_work %}bet{% else %}slayd{% endif %}, {{ o.user }}</small></span><span class="price">{% if o.subscription_id %}obunadan{% elif o.price %}{{ o.price|sum_text }}{% else %}Bepul{% endif %}</span>{% chip o.status o.get_status_display %}</a>
+{% empty %}<p class="line quiet">Hali buyurtma yo‘q.</p>{% endfor %}</div></section>
+{% endblock %}
+{% block sidebar %}{% endblock %}

@@ -1,0 +1,81 @@
+{
+  "code": "akademik_03",
+  "name": "Kutubxona",
+  "family": "Akademik",
+  "premium": true,
+  "subjects": [
+    "Filologiya",
+    "Pedagogika",
+    "Adabiyot"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Source Serif 4",
+      "files": {
+        "regular": "SourceSerif4-700.ttf",
+        "bold": "SourceSerif4-700.ttf"
+      },
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Times New Roman",
+      "files": {
+        "regular": "LiberationSerif-Regular.ttf",
+        "bold": "LiberationSerif-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSerif (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": "tx1",
+    "header_text": "bg1",
+    "band": [
+      null,
+      null
+    ],
+    "rule": "accent3",
+    "text": "tx1",
+    "sizes": [
+      19,
+      14,
+      13
+    ],
+    "accent": "accent6"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent3",
+      "accent6",
+      "accent5",
+      "tx1"
+    ],
+    "text": "tx1",
+    "grid": "accent3"
+  },
+  "watermark": {
+    "x": 1.0,
+    "y": 6.98,
+    "color": "tx1"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.18,
+      "pill": {
+        "name": "when",
+        "preset": "rect",
+        "fills": [
+          "accent1",
+          "accent1"
+        ],
+        "adjust": []
+      }
+    }
+  }
+}

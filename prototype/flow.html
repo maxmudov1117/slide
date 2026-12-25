@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Yo‘l sinovi</title><body><pre id="out">...</pre><iframe style="width:390px;height:844px;border:0"></iframe>
+<script>
+/* Clicks through the prototype like a student would. */
+const f=document.querySelector("iframe"),L=[],wait=ms=>new Promise(r=>setTimeout(r,ms));let W,D;
+const ok=(n,c)=>L.push((c?"OK    ":"XATO  ")+n);
+const open=async q=>{await new Promise(r=>{f.onload=r;f.src="index.html?bare=1&mode=light&"+q+"&r="+Math.random()});W=f.contentWindow;D=f.contentDocument};
+const btn=t=>[...D.querySelectorAll("button")].find(b=>b.textContent.includes(t));
+const tap=t=>{const b=btn(t);if(!b)throw Error("tugma yo‘q: "+t);b.click()};
+const type=(s,v)=>{const i=D.querySelector(s);i.value=v;i.dispatchEvent(new W.Event("input",{bubbles:true}))};
+const has=t=>D.querySelector(".app").textContent.includes(t);
+(async()=>{try{
+ await open("screen=home");tap("Slayd buyurtma qilish");
+ type('[data-f="form.topic"]',"abc");tap("Davom etish");ok("qisqa mavzu o‘tmaydi",has("kamida 5 ta belgi")&&has("Mavzuni yozing"));
+ type('[data-f="form.topic"]','<b>Hujayra</b> tuzilishi');tap("Davom etish");ok("2-qadam ochildi",has("Hajm va format"));
+ D.querySelector('[data-do="more"]').click();D.querySelector('[data-do="more"]').click();ok("narx yangilanadi (12 slayd)",has("12 000 so‘m"));
+ const r=D.querySelector("[data-range]");r.value=15;r.dispatchEvent(new W.Event("input",{bubbles:true}));ok("surgich narxni o‘zgartiradi",has("15 000 so‘m"));
+ tap("O‘zbek (lotin)");ok("til oynasi ochildi",!!D.querySelector(".sheet"));tap("O‘zbek (kirill)");ok("til tanlandi",W.Y.S.form.lang.includes("kirill")&&!D.querySelector(".sheet"));
+ tap("Dizayn tanlash");ok("tanlanmaguncha davom tugmasi yo‘q",!btn("Reja tuzish"));
+ D.querySelector('.grid [data-theme="tech_01"]').click();tap("Shu dizaynni tanlash");ok("premium narx (15 × 1 500)",has("22 500 so‘m"));
+ tap("Reja tuzish");ok("reja yuklanish holati",has("Reja tuzilmoqda"));await wait(1500);
+ ok("reja 15 band",D.querySelectorAll("[data-row]").length===15);ok("HTML matn sifatida chiqadi",!D.querySelector(".app b:not([class])")?.textContent.startsWith("Hujayra")&&has("<b>Hujayra</b>"));
+ D.querySelector('[data-do="del"]').click();ok("o‘chirish narxni kamaytiradi",has("21 000 so‘m"));tap("Qaytarish");ok("qaytarish ishlaydi",has("22 500 so‘m")&&D.querySelectorAll("[data-row]").length===15);
+ const a=W.Y.S.outline[2].t,b=W.Y.S.outline[3].t;
+ const g=D.querySelector('[data-grip="2"]');g.setPointerCapture=()=>{};const P=(t,y)=>g.dispatchEvent(new W.PointerEvent(t,{bubbles:true,clientY:y,pointerId:1}));
+ P("pointerdown",300);P("pointermove",345);P("pointerup",345);ok("surib joyi almashdi",W.Y.S.outline[3].t===a&&W.Y.S.outline[2].t===b);
+ D.querySelector('[data-grip="3"]').dispatchEvent(new W.KeyboardEvent("keydown",{key:"ArrowUp",bubbles:true}));ok("klaviatura bilan surish",W.Y.S.outline[2].t===a);
+ D.querySelector('[data-grip="2"]').dispatchEvent(new W.KeyboardEvent("keydown",{key:"ArrowUp",bubbles:true}));ok("titul va reja joyida qoladi",W.Y.S.outline[1].t==="Reja");
+ tap("Rejani tasdiqlash");ok("to‘lov ekrani",has("SL-1043")&&has("22 500 so‘m")&&has("💎 Premium")&&has("Tech 01"));
+ D.querySelector(".float .btn").click();ok("holat: to‘lov kutilmoqda",has("To‘lov kutilmoqda"));
+ await open("screen=home&sub=yes");tap("Slayd buyurtma qilish");tap("Davom etish");tap("Dizayn tanlash");D.querySelector("[data-theme]").click();tap("Shu dizaynni tanlash");tap("Reja tuzish");await wait(1500);tap("Rejani tasdiqlash");ok("obuna bilan to‘lovsiz navbatga",has("Navbatda"));
+ await open("screen=home");D.querySelector(".kurs").click();tap("40");ok("kurs ishi 40 bet narxi",has("80 000 so‘m"));tap("Davom etish");type('[data-f="kurs.lead"]',"Rahimov A.");ok("titul jonli yangilanadi",D.querySelector("[data-titul]").textContent.includes("Rahimov A."));tap("Davom etish");tap("Glossariy");ok("glossariy yoqildi",W.Y.S.kurs.glossary===true);tap("Reja tuzish");await wait(1500);ok("kurs rejasi",has("II bob"));tap("Rejani tasdiqlash");ok("kurs ishi to‘lovi",has("KI-208")&&has("80 000 so‘m"));
+ await open("screen=orders");tap("Muammoli");ok("filtr",D.querySelectorAll("[data-order]").length===2);D.querySelector('[data-order="SL-1027"]').click();ok("xatoli buyurtma",has("Pulingiz yo‘qolmaydi"));tap("Qayta tayyorlash");ok("qayta navbatga",has("Navbatda"));
+ await open("screen=home");tap("BMI");ok("BMI oynasi",has("BMI bo‘yicha so‘rov"));D.dispatchEvent(new W.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));ok("Escape yopadi",!D.querySelector(".sheet"));
+}catch(e){L.push("XATO  "+e.message)}
+document.getElementById("out").textContent=L.join("\n")+"\nXatolar: "+L.filter(x=>x[0]=="X").length+" / "+L.length+"\nTUGADI"})();
+</script>

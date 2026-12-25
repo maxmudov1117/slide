@@ -1,0 +1,17 @@
+{
+  "subject": "Biologiya", "language": "uz-Latn", "author": "Madina Yusupova", "organization": "Toshkent davlat pedagogika universiteti",
+  "slides": [
+    {"layout": "title", "title": "Fotosintez", "subtitle": "Yorug‘lik energiyasi qanday oziqqa aylanadi", "notes": "Salomlashish va mavzuni tanishtirish."},
+    {"layout": "agenda", "title": "Reja", "items": ["Fotosintez nima?", "Xloroplast tuzilishi", "Yorug‘lik bosqichi", "Qorong‘ilik bosqichi", "Tezlikka ta’sir qiluvchi omillar", "Tabiat uchun ahamiyati"]},
+    {"layout": "section", "number": "1", "title": "Asosiy tushunchalar", "text": "Jarayon qayerda va qanday sharoitda kechadi"},
+    {"layout": "text", "title": "Fotosintez nima?", "items": ["Yashil o‘simliklar yorug‘lik yordamida organik modda hosil qiladi", "Xomashyo sifatida suv va karbonat angidrid ishlatiladi", "Natijada glyukoza sintezlanadi va kislorod ajraladi", "Jarayon asosan barg hujayralaridagi xloroplastlarda kechadi"], "notes": "Bargning yashil rangi xlorofilldan ekanini eslatish."},
+    {"layout": "image_text", "title": "Barg hujayrasi", "image": "barg.png", "credit": "Rasm: Yopdim uchun chizilgan sxema", "text": "Barg to‘qimasidagi hujayralarda ko‘plab xloroplastlar bor. Ularning ichida tilakoidlar taxlanib, granalarni hosil qiladi. Oralig‘ini stroma to‘ldiradi."},
+    {"layout": "two_column", "title": "Fotosintez bosqichlari", "columns": [{"heading": "Yorug‘lik bosqichi", "items": ["Tilakoid membranasida kechadi", "ATF va NADFH hosil bo‘ladi", "Suv parchalanib, kislorod ajraladi"]}, {"heading": "Qorong‘ilik bosqichi", "items": ["Stromada kechadi", "CO₂ o‘zlashtiriladi", "Glyukoza sintezlanadi"]}]},
+    {"layout": "timeline", "title": "Fotosintez qanday o‘rganilgan", "steps": [{"when": "1771", "text": "Pristli o‘simlik havoni tiklashini kuzatdi"}, {"when": "1779", "text": "Ingenxauz yorug‘lik zarurligini ko‘rsatdi"}, {"when": "1804", "text": "Sossyur suvning ishtirokini isbotladi"}, {"when": "1961", "text": "Kalvin uglerod sikli uchun Nobel mukofotini oldi"}]},
+    {"layout": "table", "title": "Bosqichlar qayerda kechadi", "rows": [["Bosqich", "Joyi", "Mahsuloti"], ["Yorug‘lik", "Tilakoid membranasi", "ATF, NADFH, kislorod"], ["Qorong‘ilik", "Stroma", "Glyukoza"]], "source": "Biologiya darsligi asosida [manba kerak]"},
+    {"layout": "chart", "title": "Yorug‘lik ortganda fotosintez tezligi", "kind": "line", "unit": "Nisbiy tezlik, shartli birlik", "points": [{"label": "Qorong‘i", "value": 0}, {"label": "Kuchsiz", "value": 35}, {"label": "O‘rtacha", "value": 70}, {"label": "Kuchli", "value": 92}, {"label": "Juda kuchli", "value": 95}], "source": "Namuna ma’lumot, o‘lchov natijasi emas [manba kerak]"},
+    {"layout": "comparison", "title": "C3 va C4 o‘simliklar", "left": "C3 o‘simliklar", "right": "C4 o‘simliklar", "criteria": [{"name": "Misol", "left": "Bug‘doy, sholi", "right": "Makkajo‘xori, shakarqamish"}, {"name": "Qulay iqlim", "left": "Salqin va nam", "right": "Issiq va quruq"}, {"name": "Suv sarfi", "left": "Ko‘proq", "right": "Kamroq"}]},
+    {"layout": "quote", "text": "Bu yerda mavzuga oid tekshirilgan iqtibos turadi. Matn manbasi topilgandan keyingina qo‘yiladi.", "author": "Muallif ismi", "source": "[manba kerak]"},
+    {"layout": "summary", "title": "Xulosa", "items": ["Fotosintez ikki bosqichda, xloroplast ichida kechadi", "Kislorod suv parchalanganda ajraladi", "Yorug‘lik ortgani sari tezlik oshadi, keyin barqarorlashadi"]}
+  ]
+}

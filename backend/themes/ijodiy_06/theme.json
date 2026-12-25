@@ -1,0 +1,82 @@
+{
+  "code": "ijodiy_06",
+  "name": "Kulgich",
+  "family": "Ijodiy",
+  "premium": false,
+  "subjects": [
+    "Boshlang‘ich ta’lim",
+    "Pedagogika",
+    "Metodika"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Nunito",
+      "files": {
+        "regular": "Nunito-700.ttf",
+        "bold": "Nunito-700.ttf"
+      },
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Calibri",
+      "files": {
+        "regular": "Carlito-Regular.ttf",
+        "bold": "Carlito-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun Carlito (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": "accent1",
+    "header_text": "tx1",
+    "band": [
+      "bg2",
+      null
+    ],
+    "text": "tx1",
+    "sizes": [
+      19,
+      14,
+      13
+    ],
+    "accent": "accent6"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent3",
+      "accent6",
+      "accent5",
+      "tx1"
+    ],
+    "text": "tx1",
+    "grid": "accent3"
+  },
+  "watermark": {
+    "x": 0.8,
+    "y": 6.98,
+    "color": "accent5"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.18,
+      "pill": {
+        "name": "when",
+        "preset": "roundRect",
+        "fills": [
+          "accent1",
+          "accent1"
+        ],
+        "adjust": [
+          0.25
+        ]
+      }
+    }
+  }
+}

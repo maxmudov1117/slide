@@ -1,0 +1,76 @@
+# Everything Yopdim needs, separate from other projects on this machine. Only the web port is open to the host.
+name: yopdim
+
+x-backend: &backend
+  image: yopdim-backend
+  build: ./backend
+  restart: unless-stopped
+  env_file: .env
+  environment: &env
+    POSTGRES_HOST: postgres
+    REDIS_URL: redis://redis:6379/0
+    MEDIA_ROOT: /srv/media
+  volumes: [media:/srv/media, static:/srv/backend/static]
+  depends_on: &ready
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-yopdim}
+      POSTGRES_USER: ${POSTGRES_USER:-yopdim}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env ichida POSTGRES_PASSWORD kerak}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"], interval: 3s, retries: 20 }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes: [queue:/data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+
+  web:
+    <<: *backend
+    command: sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi -b 0.0.0.0:8000 --workers ${WEB_WORKERS:-2} --threads 4"
+    ports: ["127.0.0.1:${WEB_PORT:-8100}:8000"]
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health/')"], interval: 10s, retries: 12 }
+
+  worker:
+    <<: *backend
+    command: celery -A config worker -Q outline,slides,notify -c ${WORKER_C:-6} --loglevel INFO
+    depends_on: &web { web: { condition: service_healthy } }
+
+  writer: # coursework: long tasks, kept apart from slides
+    <<: *backend
+    command: celery -A config worker -Q works -c ${WRITER_C:-3} --loglevel INFO
+    depends_on: *web
+
+  convert:
+    <<: *backend
+    command: celery -A config worker -Q convert -c ${CONVERT_C:-2} --loglevel INFO
+    depends_on: *web
+
+  beat:
+    <<: *backend
+    command: celery -A config beat -s /tmp/beat --loglevel WARNING
+    depends_on: *web
+
+  bots: # polling, for a machine without a public address; on the server use set_webhooks instead
+    <<: *backend
+    command: python manage.py run_bots
+    profiles: [polling]
+    depends_on: *web
+
+  nginx: # server only: docker compose --profile server up -d
+    build: ./miniapp
+    restart: unless-stopped
+    profiles: [server]
+    ports: ["127.0.0.1:${NGINX_PORT:-8080}:80"]
+    volumes: [static:/srv/static:ro]
+    depends_on: *web
+
+volumes: { db: {}, queue: {}, media: {}, static: {} }

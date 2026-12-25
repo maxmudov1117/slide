@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}{% load panel %}
+{% block content_title %}<div class="head"><h1>Pul</h1><nav class="seg" aria-label="Davr">{% for p in periods %}<a href="?kun={{ p }}"{% if p == days %} class="on" aria-current="true"{% endif %}>{{ p }} kun</a>{% endfor %}</nav></div>{% endblock %}
+{% block content %}
+<div class="cards">
+  <div class="card"><small>Tushum</small><b>{{ total.net|digits }}</b><small>so‘m{% if total.back %}, qaytarilgani ayrilgan{% endif %}</small></div>
+  <div class="card"><small>AI xarajati</small><b>${{ total.ai|floatformat:"2u" }}</b><small>{% if total.ai_sum is not None %}{{ total.ai_sum|sum_text }}{% else %}<a href="{% url "admin:accounts_sitesettings_changelist" %}">Dollar kursini yozing</a>{% endif %}</small></div>
+  <div class="card"><small>Qoldi</small><b>{% if total.left is not None %}{{ total.left|digits }}{% else %}—{% endif %}</b><small>{% if total.left is not None %}so‘m, tushum minus AI{% else %}dollar kursi kerak{% endif %}</small></div>
+  <div class="card"><small>Mijozlar balansida</small><b>{{ held|digits }}</b><small>so‘m, hali ishlatilmagan</small></div>
+</div>
+<section><h2>Kirgan pul, kunlar bo‘yicha</h2>
+<div class="box plot">{% if top %}
+  <div class="axis" aria-hidden="true"><span>{{ top|digits }}</span><span>{{ half|digits }}</span><span>0</span></div>
+  <div class="bars">{% for r in rows %}<div class="col" tabindex="0" aria-label="{{ r.day|date:"j-F" }}: {{ r.income|sum_text }}"><i style="height:{{ r.height|stringformat:"s" }}%"></i><span class="tip">{{ r.day|date:"j-F" }}<b>{{ r.income|sum_text }}</b></span></div>{% endfor %}</div>
+  <div class="ends" aria-hidden="true"><span>{{ rows.0.day|date:"j-F" }}</span><span>bugun</span></div>
+{% else %}<p class="quiet">Bu davrda pul tushmagan.</p>{% endif %}</div></section>
+<section><h2>Qayerdan</h2><div class="box">
+  <p class="line"><span class="g">Buyurtma uchun to‘lov</span>{{ total.orders|sum_text }}</p>
+  <p class="line"><span class="g">Balans to‘ldirish</span>{{ total.topups|sum_text }}</p>
+  <p class="line"><span class="g">Obuna</span>{{ total.plans|sum_text }}</p>
+  <p class="line"><span class="g">Kartaga qaytarilgan</span>{% if total.refunds %}−{% endif %}{{ total.refunds|sum_text }}</p>
+  <p class="line"><span class="g">Balansdan qaytarilgan</span>{% if total.payouts %}−{% endif %}{{ total.payouts|sum_text }}</p></div>
+  <p class="hint">Balansdan to‘langan buyurtma bu yerda qayta sanalmaydi: puli balans to‘ldirilganda hisobga olingan.</p></section>
+<section><h2>Kunma-kun</h2><div class="box scroll"><table><thead><tr><th>Kun</th><th>Kirdi</th><th>Qaytarildi</th><th>AI, $</th></tr></thead><tbody>
+{% for r in table %}{% if r.income or r.back or r.ai %}<tr><td>{{ r.day|date:"j-F" }}</td><td>{{ r.income|digits }}</td><td>{{ r.back|digits }}</td><td>{{ r.ai|floatformat:"2u" }}</td></tr>{% endif %}{% endfor %}</tbody></table>
+{% if not top and not total.back and not total.ai %}<p class="line quiet">Yozuv yo‘q.</p>{% endif %}</div></section>
+{% endblock %}

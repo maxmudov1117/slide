@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>Tekshiruv</title><body><pre id="out">...</pre>
+<script type="module">
+/* Overflow, tap size, contrast and the one-primary-button rule on every screen, in three languages and two modes.
+   The server is imitated here so that every status and the longest texts can be shown. ?set=1..3, and 4..5 with text twice as large */
+import { Phone, wait } from './kit.js'
+const lum = (c) => { const f = c.slice(0, 3).map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2] }
+const rgb = (s) => { const m = s.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1] }, over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]))
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
+const bad = new Set(); let n = 0, low = 99, views = 0
+function look(p, id, w) {
+  views++; const D = p.d, W = p.w, root = D.querySelector('.sheet') ?? D.querySelector('.app'), sc = D.querySelector('.scroll')
+  if (sc && sc.scrollWidth > sc.clientWidth) bad.add(id + ': gorizontal toshish')
+  if (root.querySelectorAll('.btn.pri').length > 1) bad.add(id + ': bir nechta asosiy tugma')
+  for (const b of root.querySelectorAll('button,input:not([hidden]),textarea')) { n++; const r = b.getBoundingClientRect(); if (r.width < 43.9 || r.height < 43.9) bad.add(`${id}: kichik ${Math.round(r.width)}x${Math.round(r.height)} ${(b.textContent || b.ariaLabel || '').slice(0, 20)}`) }
+  for (const e of root.querySelectorAll('*')) {
+    if (e.closest('svg') || ![...e.childNodes].some((t) => t.nodeType === 3 && t.data.trim())) continue
+    const cs = W.getComputedStyle(e), t = e.textContent.trim().slice(0, 26)
+    if (e.scrollWidth > e.clientWidth + 1 && cs.display !== 'inline') bad.add(`${id}: matn toshdi ${t}`)
+    const g = D.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect()
+    if (!e.closest('.rail') && (r.right > w + 0.5 || r.left < -0.5)) bad.add(`${id}: ekrandan chiqdi ${t}`)
+    const btn = e.closest('button'); if (btn) { const q = btn.getBoundingClientRect(); if (r.right > q.right + 1 || r.left < q.left - 1) bad.add(`${id}: tugmadan chiqdi ${t}`) }
+    if (e.closest(':disabled')) continue
+    const lay = []; let x = e, glass = false
+    while (x && x !== D.documentElement) { const c = rgb(W.getComputedStyle(x).backgroundColor); if (c[3] > 0) { lay.push(c); if (c[3] === 1) break; if (x.classList.contains('bar-bg')) { glass = true; break } } x = x.parentElement }
+    for (const base of glass ? [[0, 0, 0], [255, 255, 255]] : [lay.at(-1)?.[3] === 1 ? lay.pop() : rgb(W.getComputedStyle(D.documentElement).backgroundColor)]) { let bg = base.slice(0, 3); for (const l of [...lay].reverse()) bg = over(l, bg); const c = ratio(over(rgb(cs.color), bg), bg); n++; low = Math.min(low, c); if (c < 4.5) bad.add(`${id.split(' ')[1]} kontrast ${c.toFixed(2)}: ${t}`) }
+  }
+}
+const topic = 'Tijorat banklarida kredit risklarini boshqarish va monitoring qilish', long = 'Tijorat banklarida kredit riskini baholash usullari va amali'
+const ST = ['outline_ready', 'draft', 'awaiting_payment', 'queued', 'generating', 'done', 'failed', 'rejected', 'expired', 'refunded', 'cancelled', 'review', 'preview']
+const title = { university: 'Toshkent davlat iqtisodiyot universiteti', faculty: 'Moliya va buxgalteriya hisobi', department: 'Bank ishi va investitsiyalar', direction: 'Bank ishi', course: '3', group: 'BI-31', name: 'Yusupova Madina Akmal qizi', lead: '', city: 'Toshkent' }, work = { kind: 'mustaqil', glossary: true, appendix: '', sources: '', title }
+const period = { id: 's1', number: 'OB-1042', name: 'Standart', price: 33000, starts_at: '2026-12-24T10:00:00Z', ends_at: '2027-01-23T10:00:00Z', includes_premium: true, limit: 60, reserved: 10, committed: 38, remaining: 12, refundable: true }
+const wplan = { mode: 'pay', left: null, why: '', product: 'coursework', topic, status: 'ready', regenerations_left: 2, slides_count: 40, amount: 40000, items: ['intro', 'chapter', 'section', 'section', 'section', 'chapter', 'section', 'section', 'section', 'end', 'glossary', 'sources'].map((kind, i) => ({ id: 'w' + i, kind, title: kind === 'section' || kind === 'chapter' ? topic : 'FOYDALANILGAN ADABIYOTLAR', body: kind === 'section' ? 'Bandda nima yozilishi haqida ikki qatorli izoh: asosiy tushunchalar, tasnif va misollar' : '' })) }
+const ord = (s, i) => ({ product: i === 4 || i === 5 || i === 11 || mode.work ? 'coursework' : 'slides', work: i === 4 || i === 5 || i === 11 || mode.work ? work : {}, id: 'o' + i, number: i < 2 ? '' : 'SL-10' + i, subject: 'Bank ishi', topic, slides_count: 30, language: 'uz-Latn', output_format: 'pptx', extra: '', theme: i === 1 ? null : ['tabiat_01', 'tech_01'][i % 2], status: s, amount: 21000, mode: s === 'failed' || s === 'cancelled' ? 'plan' : 'pay', expires_at: null, reason: 'Summa mos kelmadi, 3 500 so‘m yetishmayapti', progress: 'file', has_file: true, preview_pages: s === 'preview' ? 3 : 0, delivered: i % 2 === 0, created_at: '2026-12-24T10:00:00Z' })
+const plan = { mode: 'pay', left: 12, why: 'limit', product: 'slides', topic, status: 'ready', regenerations_left: 1, slides_count: 30, amount: 21000, items: Array.from({ length: 30 }, (_, i) => ({ id: 'x' + i, title: i ? (i % 4 ? 'Asosiy tushunchalar' : long) : topic, body: i % 3 ? 'Nima uchun muhim ekani, qayerda uchrashi va amaliyotda qanday qo‘llanishi haqida ikki qatorli izoh' : '' })) }
+const themes = [1, 2, 3, 4, 5, 6, 7].flatMap((n) => ['tabiat', 'akademik', 'minimal', 'tech', 'tarixiy', 'ijodiy'].map((f) => [f, n])).map(([f, n], i) => ({ code: `${f}_0${n}`, family: f, name: f, tier: i % 6 > 2 ? 'premium' : 'simple', suits: i < 2 }))
+const msg = `Assalomu alaykum!\nMenga 💎 Premium taqdimot kerak: 30 ta slayd (21 000 so'm).\n\n🆔 Buyurtma: SL-1042\n📚 Fan: Bank ishi\n📝 Mavzu: ${topic}`
+let mode = {}
+const answer = (path, method) => {
+  const o = path.match(/orders\/o(\d+)\/$/)
+  if (path.includes('/me/')) return { first_name: 'Muhammadyusuf Abdurahmonov', username: 'muhammadyusuf_abdurahmonov', has_free: mode.free, balance: mode.free ? 985000 : 3500, usage_reminders: true, plans_on: true, subscription: mode.free ? { name: 'Standart', remaining: 12, limit: 60, ends_at: '2027-01-23T10:00:00Z', includes_premium: true } : null, language: mode.lang, can_write: true, support: { admin_username: 'yopdim_admin', work_start: '08:00', work_end: '23:00', test_mode: true } }
+  if (path.includes('/balance/')) return { balance: 985000, last_reject: mode.wait ? '' : 'Pul tushmagan', pending: mode.wait ? { number: 'HT-1042', amount: 1000000, admin_username: 'yopdim_admin', message: msg, url: '' } : null, entries: ['topup', 'order', 'refund', 'payout'].map((kind, id) => ({ id, kind, amount: id % 2 ? -21000 : 1000000, number: 'SL-1042', created_at: '2026-12-24T10:00:00Z' })) }
+  if (path.includes('/materials/')) return mode.files ? [['Kafedra metodik ko‘rsatmasi, kurs ishini yozish va rasmiylashtirish talablari 2026.docx', 'ready'], ['balans.pdf', 'pending'], ['skan.pdf', 'failed']].map(([name, status], id) => ({ id, name, status })) : []
+  if (path.includes('/sources/')) return { state: mode.wait ? 'pending' : 'ready', wanted: 20, items: Array.from({ length: 9 }, (_, i) => ({ group: 'local', off: i === 2, url: i ? 'https://doi.org/10.70413/yo-v04-i50-s50015' : '', text: 'Sadikov Z. Tijorat banklarida kredit risklarini boshqarish samaradorligini oshirish masalalari // Young Scientists. – 2026. – Vol. 4, № 50. – B. 107-110. – DOI: 10.70413/yo-v04-i50-s50015.' })) }
+  if (path.includes('/report/')) return { sources: 9, wanted: 20, rewrites_left: 2, sections: ['a', 'b', 'c'].map((id) => ({ id, title: topic })), items: Array.from({ length: 15 }, (_, i) => ({ where: '2.1. Sohadagi hozirgi holat tahlili', kind: i % 2 ? 'number' : 'source', text: 'kreditlar hajmi 24 % oshdi va barqaror bo‘ldi' })) }
+  if (path.includes('/plans/')) return [['start', 'Start', 18000, 30, false], ['standard', 'Standart', 33000, 60, true], ['pro', 'Pro', 60000, 120, true]].map(([code, name, price, slide_limit, includes_premium]) => ({ code, name, price, days: 30, slide_limit, includes_premium, full_price: slide_limit * 700 }))
+  if (path.includes('/subscriptions/')) return { current: mode.sub ? period : null, next: mode.sub === 'next' ? { ...period, name: 'Pro', limit: 120 } : null, pending: mode.sub === 'wait' ? { ...period, admin_username: 'yopdim_admin', message: msg, url: '' } : null, last_reject: mode.sub ? '' : 'Pul tushmagan', entries: mode.sub ? ['reserve', 'release', 'return', 'grant'].map((kind, id) => ({ id, kind, amount: 12, number: 'SL-1042', created_at: '2026-12-24T10:00:00Z' })) : [] }
+  if (path.includes('/preview/')) return { pages: ['title', 'columns', 'data'].map((x) => `/themes/tarixiy_02/${x}.webp`) }
+  if (path.includes('/themes/')) return themes
+  if (path.includes('/price/')) return { amount: mode.free ? 0 : 21000, mode: mode.free ? 'plan' : 'pay', left: 60, why: '', full: 0 }
+  if (path.includes('/outline/') && mode.work) return wplan
+  if (path.includes('/outline/')) return mode.outline && path.includes('/outline/') ? mode.outline : plan
+  if (path.includes('/checkout/')) return { number: 'SL-1042', status: 'awaiting_payment', amount: 21000, expires_at: '', payment: { admin_username: 'yopdim_admin', message: msg, url: '' } }
+  if (o) return ord(ST[o[1]], +o[1])
+  if (path.endsWith('/orders/') && method === 'GET') return ST.map(ord)
+  return path.endsWith('/orders/') ? ord('draft', 1) : { token: 'x' }
+}
+const T = { uz: { make: 'Slayd tayyorlash', next: 'Davom etish', des: 'Dizayn tanlash', out: 'Reja tuzish', bmi: 'BMI', wipe: 'Ma’lumotlarimni', ok: 'Rejani tasdiqlash', again: 'Qayta tuzish', back: 'Orqaga' }, 'uz-Cyrl': { make: 'Слайд тайёрлаш', next: 'Давом этиш', des: 'Дизайн танлаш', out: 'Режа тузиш', bmi: 'БМИ', wipe: 'Маълумотларимни', ok: 'Режани тасдиқлаш', again: 'Қайта тузиш', back: 'Орқага' }, ru: { make: 'Создать слайды', next: 'Продолжить', des: 'Выбрать дизайн', out: 'Составить план', bmi: 'ВКР', wipe: 'Удалить мои', ok: 'Утвердить план', again: 'Составить заново', back: 'Назад' } }
+async function walk(w, lang, dark, big) {
+  const p = new Phone(w); p.extra = big ? '&text=2' : ''; const t = T[lang], id = (s) => `${w} ${dark} ${lang} ${s}`, base = { 'yopdim-seen': true, 'yopdim-lang': lang, 'yopdim-look-2': dark }, L = (s) => look(p, id(s), w)
+  mode = { lang, free: dark === 'dark' }
+  p.fake = (path, method) => answer(path, method)
+  const calm = () => p.until(() => !p.d.querySelector('[aria-busy=true]') && !p.d.querySelector('.scroll .sk')), tab = async (i) => { p.d.querySelectorAll('.tabs button')[i].click(); await calm(); await wait(30) }, shut = async () => { p.d.querySelector('.scrim').click(); await wait(40) }
+  await p.open('', false, { 'yopdim-lang': lang, 'yopdim-look-2': dark }); L('kirish')
+  const brief = { subject: 'Bank ishi', topic, slides_count: 30, language: 'uz-Latn', output_format: 'pptx', extra: '' }
+  await p.open('', false, { ...base, 'yopdim-draft-3': { step: 1, brief, theme: 'tech_01', id: null } }); await calm(); await p.until(() => p.d.querySelector('.list .row')); L('bosh'); await p.tap(t.bmi); L('bmi oynasi'); p.d.querySelector('.act .btn').click(); await wait(40); L('bmi xato'); await shut()
+  await p.tap(t.make); await wait(60); p.type(p.d.querySelector('label').textContent, 'Bank'); await wait(60); L('forma 1'); await p.tap(t.next); await wait(260); L('forma 2'); await p.tap(t.des); await p.until(() => p.d.querySelector('.grid button')); await wait(260); L('dizayn'); [...p.d.querySelectorAll('.chip')][3].click(); await wait(40); L('bitta dizayn'); p.d.querySelector('.grid button').click(); await wait(40); L('dizayn oynasi'); await shut()
+  await p.tap(t.out); await p.until(() => p.d.querySelector('.otext')); L('reja'); p.d.querySelectorAll('.otext')[4].click(); await wait(60); L('reja tahriri'); await p.tap(t.again); await wait(60); L('qayta tuzish oynasi'); await shut(); await p.tap(t.ok); await p.until(() => p.d.querySelector('.pay-h')); L('to‘lov')
+  for (const sub of ['', 'yes', 'next', 'wait']) { mode = { lang, sub, free: dark === 'dark' }; await p.open('open=plan', false, base); await p.until(() => p.d.querySelector('.scroll .card')); await wait(80); L('obuna ' + (sub || 'yo‘q')); if (sub === '') { p.d.querySelectorAll('.plan')[1].click(); await wait(80); L('tarif oynasi') } if (sub === 'next') for (const i of [0, 1]) { p.d.querySelectorAll('.card .two .btn')[i].click(); await wait(60); L('davr oynasi ' + i); await shut() } }
+  mode = { lang, work: true, free: dark === 'dark' }
+  for (const [step, tt] of [[1, title], [2, title], [3, title], [3, Object.fromEntries(Object.keys(title).map((k) => [k, '']))]]) { await p.open('', false, { ...base, 'yopdim-work-3': { step, id: null, brief: { ...brief, slides_count: 40, output_format: 'docx' }, work: { ...work, kind: 'kurs', title: tt } } }); await calm(); [...p.d.querySelectorAll('.tabs button')][1].click(); await wait(60); if (step === 1) L('nima tayyorlaymiz'); [...p.d.querySelectorAll('.sheet .cell')][1].click(); await wait(100); for (let i = 1; i < step; i++) { p.d.querySelector('.float .btn').click(); await wait(60) } await wait(250); L('kurs ishi ' + step); if (step === 3) { p.d.querySelector('.float .btn').click(); await wait(200); if (!tt.name) L('titul xato'); else { await p.until(() => p.d.querySelector('input[type=file]')); L('material yo‘q'); mode.files = true; await p.tap(t.back); await wait(80); p.d.querySelector('.float .btn').click(); await p.until(() => p.d.querySelector('.st.bad')); L('materiallar'); mode.files = false; await p.until(() => !p.d.querySelector('.float .btn').disabled); p.d.querySelector('.float .btn').click(); await wait(200); await p.until(() => p.d.querySelector('.src')); L('kurs rejasi'); p.d.querySelectorAll('button.otext')[1].click(); await wait(60); L('kurs rejasi tahriri') } } }
+  mode = { lang }; await p.open('order=o5', false, base); await p.until(() => p.d.querySelector('.terms')); await wait(60); L('tekshirish ro‘yxati'); [...p.d.querySelectorAll('.stack20 .btn')][0].click(); await wait(60); L('qayta yozish oynasi'); await shut()
+  for (const s of ['failed', 'refused', 'pending']) { mode = { lang, outline: { ...plan, items: [], status: s } }; await p.open('', false, base); await p.until(() => p.d.querySelector('.row-w .row')); p.d.querySelector('.row-w .row').click(); await wait(200); L('reja ' + s) }
+  mode = { lang }; await p.open('', true); await p.until(() => p.d.querySelector('.tabs')); await tab(2); L('buyurtmalar'); p.d.querySelector('.row-w .del').click(); await wait(40); L('qoralamani o‘chirish'); await shut()
+  for (let i = 2; i < ST.length; i++) { p.d.querySelectorAll('.list .row')[i].click(); await p.until(() => p.d.querySelector('.track')); L('holat ' + ST[i]); await p.tap(t.back); await p.until(() => p.d.querySelectorAll('.list .row').length === ST.length) }
+  await tab(3); L('profil'); const cells = () => p.d.querySelectorAll('button.cell'); cells()[3].click(); await wait(60); L('til oynasi'); await shut(); cells()[4].click(); await wait(60); L('ko‘rinish oynasi'); await shut(); cells()[6].click(); await wait(60); L('qaytarish oynasi'); await shut(); for (const wt of [false, true]) { mode.wait = wt; cells()[0].click(); await p.until(() => p.d.querySelector('.amount')); await wait(60); L('balans ' + wt); await p.tap(t.back); await p.until(() => p.d.querySelector('.who')) } await p.tap(t.wipe); L('o‘chirish oynasi')
+  for (const f of ['loading', 'error', 'empty']) { await p.open('force=' + f, false, base); await wait(f === 'loading' ? 60 : 200); L('bosh ' + f); for (const i of [2, 3]) { p.d.querySelectorAll('.tabs button')[i].click(); await wait(100); L(['', '', 'buyurtmalar ', 'profil '][i] + f) } }
+  p.f.remove()
+}
+const sets = { 1: [[360, 'uz', 'light'], [390, 'uz-Cyrl', 'dark']], 2: [[360, 'ru', 'dark'], [430, 'uz', 'dark']], 3: [[360, 'uz-Cyrl', 'light'], [390, 'ru', 'light']], 4: [[390, 'uz', 'dark', true]], 5: [[360, 'ru', 'light', true]] }
+try { for (const [w, l, m, big] of sets[new URLSearchParams(location.search).get('set') ?? 1]) await walk(w, l, m, big) } catch (e) { bad.add('SINOV TO‘XTADI: ' + e.message) }
+document.getElementById('out').textContent = `Ko‘rinishlar: ${views}\nTekshiruvlar: ${n}\nEng past kontrast: ${low.toFixed(2)}\nMuammolar: ${bad.size}\n` + [...bad].join('\n') + '\nTUGADI'
+</script>

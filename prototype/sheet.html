@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Ekranlar varaqasi</title><style>body{margin:0;background:#777;display:flex;gap:12px;padding:12px}iframe{border:0;height:844px;flex:none}</style>
+<body><script>
+/* sheet.html?a|b|c, each part is "query~js", js runs inside that frame after load */
+decodeURIComponent(location.search.slice(1)).split("|").forEach(p=>{const[u,js]=p.split("~"),f=document.createElement("iframe");const q=new URLSearchParams(u);f.style.width=(q.get("w")||390)+"px";f.src="index.html?bare=1&"+u;f.onload=()=>js&&f.contentWindow.eval(js);document.body.append(f)});
+</script>

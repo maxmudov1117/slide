@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}{% load static panel %}
+{% block title %}{% if cl %}{{ cl.opts.verbose_name_plural|capfirst }} | {% elif original %}{{ original }} | {% elif title %}{{ title }} | {% endif %}Yopdim{% endblock %}
+{% block content_title %}{% if cl %}<h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>{% elif original %}<h1>{{ original }}</h1>{% elif title %}<h1>{{ title }}</h1>{% endif %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="icon" href="{% static "panel/icon.svg" %}"><link rel="stylesheet" href="{% static "panel/panel.css" %}">{% endblock %}
+{% block header %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="p-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.500V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="p-orders" viewBox="0 0 24 24"><path d="M7 4h10a1.500 1.500 0 0 1 1.500 1.500V20l-3-2-3.500 2-3.500-2-3 2V5.500A1.500 1.500 0 0 1 7 4Z"/><path d="M9 9h6M9 13h4"/></symbol>
+<symbol id="p-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.750"/><path d="M5 20c.6-3.700 3.400-5.500 7-5.500s6.400 1.800 7 5.500"/></symbol>
+<symbol id="p-star" viewBox="0 0 24 24"><path d="m12 4 2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.800L7 19l1.100-5.500L4 9.700 9.600 9Z"/></symbol>
+<symbol id="p-wallet" viewBox="0 0 24 24"><rect x="3.500" y="6" width="17" height="13" rx="2.500"/><path d="M3.500 10h17M15 14.500h2"/></symbol>
+<symbol id="p-tag" viewBox="0 0 24 24"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4H12l8 8-7.500 7.500L4 11.500Z"/><circle cx="8.500" cy="8.500" r="1"/></symbol>
+<symbol id="p-gear" viewBox="0 0 24 24"><path d="M4 7.500h9M18 7.500h2M4 16.500h2M11 16.500h9"/><circle cx="15.500" cy="7.500" r="2.500"/><circle cx="8.500" cy="16.500" r="2.500"/></symbol>
+<symbol id="p-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.250"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="p-eye" viewBox="0 0 24 24"><path d="M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6Z"/><circle cx="12" cy="12" r="2.750"/></symbol>
+<symbol id="p-alert" viewBox="0 0 24 24"><path d="M12 4.500 20.500 19h-17Z"/><path d="M12 10v4M12 16.500h.01"/></symbol>
+<symbol id="p-next" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+<symbol id="p-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
+<header id="side">
+  <div class="brand"><a href="{% url "admin:index" %}"><img src="{% static "panel/icon.svg" %}" alt="" width="32" height="32">Yopdim</a>{% if test_mode %}<span class="chip wait">Test rejimi</span>{% endif %}</div>
+  {% if has_permission %}
+  <input type="checkbox" id="menu" class="visually-hidden" aria-label="Menyu"><label for="menu" class="burger">{% icon "menu" %}</label>
+  <div class="fold">
+    <nav aria-label="Bo‘limlar">{% for n in nav %}<a href="{{ n.url }}"{% if n.on %} class="on" aria-current="true"{% endif %}>{% icon n.icon %}{{ n.label }}</a>{% endfor %}</nav>
+    <div class="me"><span>{{ user.get_username }}</span>
+      {% if user.has_usable_password %}<a href="{% url "admin:password_change" %}">Parolni o‘zgartirish</a>{% endif %}
+      <form id="logout-form" method="post" action="{% url "admin:logout" %}">{% csrf_token %}<button type="submit">Chiqish</button></form>
+      {% include "admin/color_theme_toggle.html" %}</div>
+  </div>
+  {% endif %}
+</header>
+{% endblock %}
+{% block nav-breadcrumbs %}{% for n in nav %}{% if n.on and n.tabs|length > 1 %}<nav class="tabs" aria-label="{{ n.label }}">{% for t in n.tabs %}<a href="{{ t.url }}"{% if t.on %} class="on" aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}</nav>{% endif %}{% endfor %}{% endblock %}

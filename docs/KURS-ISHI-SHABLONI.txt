@@ -1,0 +1,140 @@
+================================================================================
+     O‘ZBEKISTON BARCHA OTM (UNIVERSITET VA INSTITUT) TALABALARI UCHUN
+                UNIVERSAL KURS ISHI / MUSTAQIL ISH SHABLONI
+================================================================================
+
+1. UMUMIY TEXNIK STANDART (BARCHA OTM LAR UCHUN YAGONA)
+--------------------------------------------------------------------------------
+- Qog‘oz formati: A4 (210 x 297 mm), vertikal (kitobiy) joylashuv
+- Chekka hoshiyalar (Margins):
+    * Chap tomon: 2,5 sm (egasining tuzatishi, 2026-12-25; asl shablonda 3,0 sm)
+    * O‘ng tomon: 1,5 sm (ba’zi OTM larda 1,0 sm)
+    * Yuqori va pastki tomon: 2,0 sm
+- Shrift: Times New Roman
+    * Asosiy matn: 14 pt, qator oralig‘i 1,5 interval, ikki chetdan (Justify)
+    * Xatboshi (abzas): 1,25 sm
+    * Jadval matni va rasm taglavhasi: 12 pt, qator oralig‘i 1,15
+    * Pastki havolalar (snoskalar): 10 pt, qator oralig‘i 1,0
+- Sahifa raqami: Pastki o‘rtada (yoki pastki o‘ngda — OTM talabiga ko‘ra);
+  1-bet (Titul varag‘i)da raqam ko‘rinmaydi, raqamlash 2-betdan boshlanadi.
+- Hajm (OTM / kafedra talabiga ko‘ra tanlanadi):
+    * Standart kurs ishi: 25–30 sahifa
+    * Kengaytirilgan kurs ishi: 35 yoki 40 sahifa
+    * Mustaqil ish / Referat: 10–15 sahifa
+- Til va imlo: O‘zbek lotin (o‘, g‘, ’, «...»), o‘zbek kirill, rus yoki ingliz
+  tilida — talaba tanloviga ko‘ra.
+
+
+2. UNIVERSAL TITUL VARAG‘I SHABLONI (1-BET)
+--------------------------------------------------------------------------------
+                            O‘ZBEKISTON RESPUBLIKASI
+                OLIY TA’LIM, FAN VA INNOVATSIYALAR VAZIRLIGI
+
+                       [UNIVERSITET / INSTITUT TO‘LIQ NOMI]
+                              [FAKULTET NOMI]
+                              [KAFEDRA NOMI] (agar talab qilinsa)
+
+         “[TA’LIM YO‘NALISHI NOMI]” yo‘nalishi [KURS]-kurs [GURUH] talabasi
+
+                        [TALABA F.I.SH. — qaratqich kelishigida]
+
+                              [FAN NOMI] fanidan
+
+                         “[KURS ISHI MAVZUSI NOMI]”
+                                  mavzusidagi
+
+                                   KURS ISHI
+                        (yoki: MUSTAQIL ISH / LOYIHA ISHI)
+
+Ilmiy rahbar:                                           ______________________
+                                            (yoki rahbar F.I.Sh. — xohishga ko‘ra)
+
+                             [SHAHAR] – [YIL] yil
+
+
+3. UNIVERSAL TARKIBIY TUZILMA (MUNDARIJA)
+--------------------------------------------------------------------------------
+  1. Titul varag‘i ................................................... 1-bet
+  2. MUNDARIJA (Word avtomatik bosiladigan TOC) ...................... 2-bet
+  3. KIRISH .......................................................... 2–3 bet
+  4. I BOB. [Mavzuning nazariy, tarixiy-huquqiy va metodologik asoslari]
+       1.1. [Asosiy tushunchalar, nazariy mohiyat va tasnif]
+       1.2. [Huquqiy-me’yoriy asoslar / tahlil usullari / modellar]
+       1.3. [Mahalliy va xorijiy ilg‘or tajribalar qiyosiy tahlili]
+  5. II BOB. [Amaliy tahlil, real namunalar, modellashtirish va yechimlar]
+       2.1. [Soha/obyekt bo‘yicha amaliy holat va real ma’lumotlar tahlili]
+       2.2. [Zamonaviy texnologiyalar / amaliy namunalar / hisob-kitoblar]
+       2.3. [Muammolar, xatolar diagnostikasi va takomillashtirish yo‘llari]
+  6. XULOSA VA TAKLIFLAR ............................................. 2–3 bet
+  7. GLOSSARIY (IZOHLI LUG‘AT — ixtiyoriy, 15–24 ta tayanch atama) ... 2–3 bet
+  8. FOYDALANILGAN ADABIYOTLAR (15–25 ta zamonaviy manba) ............ 1–2 bet
+  9. ILOVALAR (ixtiyoriy: kod, so‘rovnoma, chizma, hujjat namunalari)
+
+
+4. KIRISH QISMI (ATAMALAR TALABI BILAN)
+--------------------------------------------------------------------------------
+  - Mavzuning dolzarbligi (soha bo‘yicha qonunlar, farmonlar, strategiyalar,
+    amaliy muammo va zamonaviy ehtiyoj)
+  - Kurs ishining maqsadi
+  - Kurs ishining vazifalari (4–5 ta aniq band)
+  - Kurs ishining obyekti
+  - Kurs ishining predmeti
+  - Kurs ishining metodlari
+  - Kurs ishining nazariy va amaliy ahamiyati
+  - Kurs ishining tuzilishi (boblar va umumiy sahifa soni)
+
+* Qoida: O‘qituvchi alohida talab qilmasa, "Tadqiqotning maqsadi/vazifalari"
+  o‘rniga "Kurs ishining maqsadi/vazifalari" va matnda "kurs ishi" / "mustaqil
+  ish" atamalari qo‘llaniladi.
+
+
+5. SOHAGA QARAB II BOB MAZMUNINI MOSLASHTIRISH QOIDASI
+--------------------------------------------------------------------------------
+Har bir yo‘nalish bo‘yicha II bobda o‘sha sohaga xos REAL amaliy materiallar,
+kamida 3 ta tahliliy jadval va 3 ta rangli grafik/chizma (PNG) kiritiladi:
+
+  * Pedagogika / Boshlang‘ich ta’lim:
+      O‘zbekiston davlat darsliklaridan (1–11-sinf) aniq dars/bet namunalari,
+      dars ishlanmalari, ko‘rgazmali chizmalar, TIMSS/PISA baholash rubrikasi.
+  * Iqtisodiyot / Moliya / Menejment:
+      Real statistik ko‘rsatkichlar (Stat.uz, Markaziy bank), korxona/bank
+      balansi va ko‘rsatkichlari, grafik-diagrammalar va moliyaviy hisob-kitoblar.
+  * IT / Dasturlash / Muhandislik:
+      Tizim arxitekturasi, blok-sxema (flowchart/ERD), algoritm va kod
+      fragmentlari, test/benchmark natijalari jadvallari.
+  * Huquq / Tarix / Filologiya / Psixologiya:
+      Qonun moddalari va sud/amaliyot keys-tahlillari, matn/korpus qiyosi,
+      psixodiagnostik test natijalari va qiyosiy jadvallar.
+  * Tibbiyot / Biologiya / Kimyo:
+      Klinik/laboratoriya protokollari, qiyosiy jadval va statistik diagrammalar,
+      xavfsizlik va profilaktika sxemalari.
+
+
+6. MANBALAR, HAVOLALAR VA O‘ZIGA XOSLIK (ANTIPLAGIAT) TALABLARI
+--------------------------------------------------------------------------------
+- Pastki havolalar (snoskalar): 10–16 ta, tartibli (1..N), haqiqiy zamonaviy
+  manbalarga tayangan.
+- Adabiyotlar ro‘yxati: 15–25 ta (me’yoriy hujjatlar + mahalliy darsliklar +
+  xorijiy ilmiy manbalar), iloji boricha so‘nggi 10–25 yil (2000–2026).
+- Unikallik: Bir guruhdagi har bir talaba uchun misollar, jadvallar va rasmlar
+  alohida tayyorlanadi, bir-birini takrorlamaydi.
+- Ilova paket (xohishga ko‘ra 3 ta fayl):
+    1) Asosiy Kurs ishi (.docx)
+    2) Titul va Ilmiy rahbar taqrizi (.docx)
+    3) Topshiriq varaqasi va kalendar reja (.docx)
+
+
+7. ISTALGAN UNIVERSITET TALABASI UCHUN BUYURTMA ANKETASI
+--------------------------------------------------------------------------------
+  1. Universitet / Institut nomi:  ________________________________________
+  2. Fakultet va yo‘nalish:        ________________________________________
+  3. Kurs va guruh:                ________________________________________
+  4. Talaba F.I.Sh.:               ________________________________________
+  5. Fan nomi:                     ________________________________________
+  6. Mavzu nomi:                   ________________________________________
+  7. Kerakli sahifa soni:          [25 / 30 / 35 / 40] sahifa
+  8. Til:                          [O‘zbek lotin / O‘zbek kirill / Rus / Ingliz]
+  9. Ilmiy rahbar:                 [Bo‘sh chiziq / F.I.Sh. yozilsin]
+ 10. Qo‘shimcha talablar:          (jadvallar, rasmlar, darslik/korxona nomi,
+                                    Taqriz va Topshiriq varaqasi kerakmi?)
+================================================================================

@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Ekranlar</title><style>body{margin:0;background:#777;display:flex;gap:12px;padding:12px}</style><body>
+<script type="module">
+/* shots.html?set=1..4 puts several real screens side by side for review */
+import { Phone, wait } from './kit.js'
+const q = new URLSearchParams(location.search), set = q.get('set') ?? '1', ru = q.has('ru')
+const L = ru ? { start: 'Начать', make: 'Создать слайды', sub: 'Предмет', top: 'Тема', next: 'Продолжить', des: 'Выбрать дизайн', pick: 'Выбрать этот', out: 'Составить план', ok: 'Утвердить', conf: 'Подтвердить оплату', write: 'Написать админу' } : { start: 'Boshlash', make: 'Slayd tayyorlash', sub: 'Fan', top: 'Mavzu', next: 'Davom etish', des: 'Dizayn tanlash', pick: 'Shu dizaynni', out: 'Reja tuzish', ok: 'Rejani tasdiqlash', conf: 'To‘lovni tasdiqlash', write: 'Adminga yozish' }
+const S = { 'yopdim-seen': true, 'yopdim-lang': ru ? 'ru' : 'uz', 'yopdim-look': q.get('look') ?? 'light' }
+const w = +(q.get('w') ?? 390)
+async function form(p, n = 3, count = 10) { await p.open('', false, S); await p.tap(L.make); p.type(L.sub, ru ? 'Биология' : 'Biologiya'); p.type(L.top, ru ? 'Этапы фотосинтеза' : 'Fotosintez bosqichlari'); if (n < 2) return; await p.tap(L.next); if (count !== 10) p.set(p.d.querySelector('input[type=range]'), count); if (n < 3) return; await p.tap(L.des); await p.until(() => p.d.querySelector('.grid button')) }
+async function pick(p, i = 0) { p.d.querySelectorAll('.grid button')[i].click(); await wait(100); await p.tap(L.pick) }
+const info = { name: 'Yusupova Madina Akmal qizi', university: 'Toshkent davlat iqtisodiyot universiteti', faculty: 'Moliya', department: '', direction: 'Bank ishi', course: '3', group: 'BI-31', lead: 'Rahimov A.', city: 'Toshkent' }
+async function work(p, n) {
+  await p.open('', false, { ...S, 'yopdim-work-1': { step: 1, brief: { subject: 'Bank ishi', topic: 'Kichik biznesni kreditlash amaliyoti', count: 30, language: ru ? 'ru' : 'uz-Latn', format: 'DOCX', extra: '', glossary: true, appendix: false }, title: info, outline: [], outlineFor: '', left: 5 } })
+  await p.tap(ru ? 'Курсовая' : 'Kurs ishi'); await p.tap(L.next); if (n < 3) return; await p.tap(ru ? 'К титульному' : 'Titulga'); if (n < 4) return; await p.tap(L.out); await p.until(() => p.d.querySelector('.otext')); if (n < 5) return; await p.tap(L.ok); await p.until(() => p.d.querySelector('.bubble')); await p.tap(L.write); await p.tap(L.conf); await wait(6500)
+}
+// Frames share localStorage, so screens are prepared one after another and then left alone
+const jobs = {
+  1: [async (p) => { await p.open('', false, { 'yopdim-look': S['yopdim-look'], 'yopdim-lang': S['yopdim-lang'] }) }, async (p) => { await p.open('', false, S); await wait(600) }, (p) => form(p, 1)],
+  2: [(p) => form(p, 2), async (p) => { await form(p); await pick(p) }, async (p) => { await form(p); await pick(p, 3); p.d.querySelectorAll('.grid button')[4].click(); await wait(500) }],
+  3: [async (p) => { await form(p); await pick(p); await p.tap(L.out); await p.until(() => p.d.querySelector('.otext')) }, async (p) => { await form(p, 3, 15); await pick(p, 3); await p.tap(L.out); await p.until(() => p.d.querySelector('.otext')); await p.tap(L.ok); await p.until(() => p.d.querySelector('.bubble')) }, async (p) => { await form(p, 3, 15); await pick(p, 3); await p.tap(L.out); await p.until(() => p.d.querySelector('.otext')); await p.tap(L.ok); await p.until(() => p.d.querySelector('.bubble')); await p.tap(L.write); await p.tap(L.conf); await wait(8000) }],
+  4: [async (p) => { await form(p); await pick(p); await p.tap(L.out); await p.until(() => p.d.querySelector('.otext')); await p.tap(L.ok); await p.until(() => p.d.querySelector('.track li:last-child.ok'), 15000); await wait(400) }, async (p) => { await p.open('', true); await p.until(() => p.d.querySelectorAll('.tabs button')[2]); p.d.querySelectorAll('.tabs button')[2].click(); await wait(900) }, async (p) => { await p.open('', true); p.d.querySelectorAll('.tabs button')[3].click(); await wait(900) }],
+  5: [async (p) => { await p.open('', false, S); await wait(600) }, async (p) => { await work(p, 2) }, async (p) => { await work(p, 3) }],
+  6: [async (p) => { await work(p, 4) }, async (p) => { await work(p, 5) }, async (p) => { await p.open('', true, S); p.d.querySelectorAll('.tabs button')[3].click(); await wait(200) }],
+}
+for (const j of jobs[set]) { const p = new Phone(w); try { await j(p) } catch (e) { document.title = 'XATO ' + e.message; throw e } }
+document.title = 'TAYYOR'; const m = document.createElement('i'); m.id = 'ok'; m.textContent = '.'; m.style.fontSize = 0; document.body.append(m)
+</script>

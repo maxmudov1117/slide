@@ -1,0 +1,80 @@
+{
+  "code": "tech_01",
+  "name": "Tech 01",
+  "family": "Tech",
+  "premium": true,
+  "subjects": [
+    "Dasturlash",
+    "Muhandislik",
+    "Matematika"
+  ],
+  "fonts": {
+    "major": {
+      "name": "IBM Plex Mono",
+      "files": {
+        "regular": "IBMPlexMono-700.ttf",
+        "bold": "IBMPlexMono-700.ttf"
+      },
+      "license": "SIL OFL 1.1"
+    },
+    "minor": {
+      "name": "Arial",
+      "files": {
+        "regular": "LiberationSans-Regular.ttf",
+        "bold": "LiberationSans-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSans (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": "tx2",
+    "header_text": "accent1",
+    "band": [
+      "bg2",
+      "bg1"
+    ],
+    "text": "tx1",
+    "sizes": [
+      18,
+      13
+    ],
+    "accent": "accent2",
+    "rule": "accent3"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent4",
+      "accent6",
+      "accent5",
+      "accent3"
+    ],
+    "text": "tx1",
+    "grid": "accent3",
+    "gap": 40
+  },
+  "watermark": {
+    "x": 0.75,
+    "y": 6.92,
+    "color": "accent5"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.25,
+      "pill": {
+        "name": "when",
+        "preset": "rect",
+        "fills": [
+          "tx2"
+        ],
+        "adjust": []
+      }
+    }
+  }
+}

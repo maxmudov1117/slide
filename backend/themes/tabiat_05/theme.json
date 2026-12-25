@@ -1,0 +1,80 @@
+{
+  "code": "tabiat_05",
+  "name": "Hujayra",
+  "family": "Tabiat",
+  "premium": false,
+  "subjects": [
+    "Tibbiyot",
+    "Biologiya",
+    "Kimyo"
+  ],
+  "fonts": {
+    "major": {
+      "name": "Arial",
+      "files": {
+        "regular": "LiberationSans-Regular.ttf",
+        "bold": "LiberationSans-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSans (SIL OFL)"
+    },
+    "minor": {
+      "name": "Arial",
+      "files": {
+        "regular": "LiberationSans-Regular.ttf",
+        "bold": "LiberationSans-Bold.ttf"
+      },
+      "license": "PPTX da faqat nomi. PDF uchun LiberationSans (SIL OFL)"
+    }
+  },
+  "table": {
+    "header_fill": "accent1",
+    "header_text": "bg1",
+    "band": [
+      "bg2",
+      null
+    ],
+    "text": "tx1",
+    "sizes": [
+      19,
+      14,
+      13
+    ],
+    "accent": "accent6"
+  },
+  "chart": {
+    "series": [
+      "accent1",
+      "accent2",
+      "accent3",
+      "accent6",
+      "accent5",
+      "tx1"
+    ],
+    "text": "tx1",
+    "grid": "accent3"
+  },
+  "watermark": {
+    "x": 5.2,
+    "y": 6.98,
+    "color": "accent5"
+  },
+  "slots": {
+    "timeline": {
+      "names": [
+        "when",
+        "text"
+      ],
+      "count": 5,
+      "gap": 0.18,
+      "pill": {
+        "name": "when",
+        "preset": "rect",
+        "fills": [
+          "accent1",
+          "accent1"
+        ],
+        "adjust": []
+      }
+    }
+  }
+}
